@@ -1,0 +1,60 @@
+name: Tag Images
+description: >-
+  Gives your tags a picture from your own library: an animated marker preview for the tag when
+  there is one, otherwise the cover of your best-rated scene with that tag. Nothing is downloaded
+  from websites. Adds a "New image from library" button on tag pages to cycle through choices.
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/tag_images.py"
+interface: raw
+
+ui:
+  javascript:
+    - tag-images.js
+  css:
+    - tag-images.css
+
+tasks:
+  - name: Add images to tags without one
+    description: Every tag that has scenes or markers but no picture yet
+    defaultArgs:
+      mode: missing
+  - name: Replace placeholder images
+    description: Tags whose picture is the same image as on many other tags (e.g. a site's "Hot Content" banner)
+    defaultArgs:
+      mode: placeholders
+  - name: Replace all tag images
+    description: Gives every tag (except the skip list) a new picture from the library
+    defaultArgs:
+      mode: all
+  - name: Report
+    description: Counts of tags with animated previews, marker screenshots and scene covers
+    defaultArgs:
+      mode: report
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what each tag would get without changing anything.
+    type: BOOLEAN
+  staticOnly:
+    displayName: Static images only
+    description: Off = animated marker previews where available (needs Generate > Marker previews). On = still pictures only.
+    type: BOOLEAN
+  noMarkers:
+    displayName: Don't use markers
+    description: Only scene covers.
+    type: BOOLEAN
+  maxImageMB:
+    displayName: Max image size (MB)
+    description: Bigger animated previews are skipped (the still is used). Default 4.
+    type: NUMBER
+  placeholderMin:
+    displayName: Placeholder = image shared by this many tags
+    description: Used by "Replace placeholder images". Default 5.
+    type: NUMBER
+  skipTags:
+    displayName: Tags to skip
+    description: "Comma-separated. Default: Whisparr Exclude, Babepedia Scrape, Babepedia Not Found, Babepedia skip, Monitor, Delete, Block"
+    type: STRING

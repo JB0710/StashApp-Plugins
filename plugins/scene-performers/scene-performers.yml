@@ -1,0 +1,67 @@
+name: Scene Performers
+description: >-
+  Finds scenes without performers and adds the performers StashDB lists for them (fingerprint
+  lookup, like the Scene Tagger). Only female performers by default (setting Genders to add). One match = performers added (missing performers created with
+  their StashDB link); several matches with different performers = tag "Review Scene Performers".
+  Runs every 12 h from cron (see the README) or by hand.
+version: 1.2.0
+exec:
+  - python
+  - "{pluginDir}/scene_performers.py"
+interface: raw
+
+tasks:
+  - name: Add performers to scenes without performers
+    description: Scenes with no performers that weren't checked in the last 'Re-check after' days (the 12-hour job runs this)
+    defaultArgs:
+      mode: run
+  - name: Check all scenes without performers
+    description: Same, but ignores the history (re-checks every scene without performers)
+    defaultArgs:
+      mode: all
+  - name: Re-check scenes tagged Review Scene Performers
+    description: Removes the review tag from tagged scenes that have performers, then looks the rest up on StashDB again (adds performers + removes the tag when the matches now agree)
+    defaultArgs:
+      mode: review
+  - name: Remove review tag from fixed scenes
+    description: Removes 'Review Scene Performers' from scenes that have performers now (also done after every run)
+    defaultArgs:
+      mode: cleanup
+  - name: Report
+    description: Logs a summary and writes the review / no-performer list to the plugin's logs folder (CSV)
+    defaultArgs:
+      mode: report
+  - name: Forget history
+    description: Clears the checked list
+    defaultArgs:
+      mode: reset
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what would change without saving anything
+    type: BOOLEAN
+  noCreatePerformers:
+    displayName: Don't create performers
+    description: Off = performers StashDB lists that aren't in Stash yet are created (with their StashDB link and image). On = only performers already in Stash are added.
+    type: BOOLEAN
+  linkScene:
+    displayName: Also link the scene to StashDB
+    description: On = with a single match, the scene also gets its StashDB scene ID (helps Whisparr Sync and later tagging)
+    type: BOOLEAN
+  recheckDays:
+    displayName: Re-check after (days)
+    description: Scenes without a match are tried again after this many days. Default 7.
+    type: NUMBER
+  maxScenes:
+    displayName: Scenes per run
+    description: Maximum scenes checked per run (newest first). Default 500.
+    type: NUMBER
+  reviewTag:
+    displayName: Review tag
+    description: "Tag for scenes with several different StashDB matches. Default: Review Scene Performers"
+    type: STRING
+  genders:
+    displayName: Genders to add
+    description: "Comma list of genders to add/create. Default FEMALE. Others: MALE, TRANSGENDER_FEMALE, TRANSGENDER_MALE, INTERSEX, NON_BINARY. Performers with no gender on StashDB or in Stash are not added."
+    type: STRING

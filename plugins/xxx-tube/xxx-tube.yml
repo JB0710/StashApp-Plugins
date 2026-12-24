@@ -1,0 +1,72 @@
+name: XXX Tube
+description: >-
+  A YouTube-style tab for your scenes. Sidebar: search, Home / Performers / Studios / sort shortcuts, and
+  featured Performers, Studios and Categories (items with the custom field "Sidebar" = true; "SidebarAlias"
+  = display name, the same alias groups items). Buttons on the Tags, Performers and Studios pages pick them.
+  Video grid with hover previews, quality / duration badges, endless scrolling.
+version: 2.14.1
+exec:                       # v2.14.0: tag_groups.py answers the "Suggest groups" dialog
+  - python
+  - "{pluginDir}/tag_groups.py"
+interface: raw
+
+ui:
+  javascript:
+    - xxx-tube.js
+  css:
+    - xxx-tube.css
+    - xxx-tube-theme.css
+
+settings:
+  perPage:
+    displayName: Videos per load
+    description: How many scenes are loaded at a time (more load when you scroll down). Default 40.
+    type: NUMBER
+  exactTagOnly:
+    displayName: Category = exact tag only
+    description: "Off (default) = a category also shows scenes with its sub-tags. On = only scenes with that exact tag."
+    type: BOOLEAN
+  sidebarField:
+    displayName: Sidebar custom field name
+    description: "Tag custom field that puts a tag in Categories. Default: Sidebar (value True / true / yes / 1)."
+    type: STRING
+  hideNavButton:
+    displayName: Hide the navbar button
+    description: "On = no XXX Tube button in the top bar (the page is still at /plugins/xxx-tube)."
+    type: BOOLEAN
+  showAllCategories:
+    displayName: Show empty / blocked sidebar items
+    description: "Off (default) = the sidebar hides performers / studios / categories without scenes, and tags blocked in Whisparr (tag exclusions, via the Whisparr Sync plugin). On = show every tag marked Sidebar."
+    type: BOOLEAN
+  performersAllGenders:
+    displayName: All genders in performer lists
+    description: "Off (default) = 'All performers' and the performer picker show female performers (picker: tick 'show male / other'). On = everyone."
+    type: BOOLEAN
+  performerFilterPrefix:
+    displayName: Performer category saved-filter prefix
+    description: "Saved performer filters named <prefix><Name> become Performer categories (\"sidebar-Americans\" -> Americans; - and _ become spaces). Default: sidebar-"
+    type: STRING
+  vrPaths:
+    displayName: VR folders
+    description: "Comma-separated Stash paths whose scenes count as VR (VR tab, left out of Home and the feeds). Default: /data/media/vr,/data2/media/whisparr/vr"
+    type: STRING
+  vrTag:
+    displayName: VR tag
+    description: "Scenes with this tag (or its sub-tags) also count as VR. Default: Virtual Reality. Put a single space to use only the folders."
+    type: STRING
+  vrHideEverywhere:
+    displayName: VR only in the VR tab
+    description: "Off (default) = VR scenes are left out of Home, the feeds and categories, but still show in search and on performer / studio / favorite pages. On = VR scenes only in the VR tab."
+    type: BOOLEAN
+  movieTag:
+    displayName: Movies tag
+    description: "Scenes with this tag (or its sub-tags) are listed under Movies. Default: Movie (name or alias, upper/lower case doesn't matter)"
+    type: STRING
+  groupMinScenes:
+    displayName: Suggest groups - min scenes
+    description: "The 'Suggest groups' dialog (Tags page) only looks at tags used in at least this many scenes. Default 10."
+    type: NUMBER
+  noStashTheme:
+    displayName: Keep Stash's own look
+    description: "Off (default) = all of Stash uses the XXX Tube colours (dark, red/orange accent, rounded cards). On = only the tube page has them."
+    type: BOOLEAN

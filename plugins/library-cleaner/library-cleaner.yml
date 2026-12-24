@@ -1,0 +1,54 @@
+name: Library Cleaner
+description: >-
+  Removes what Stash doesn't need from its library folders - artwork / NFO sidecar files (posters, backgrounds,
+  performer images, .nfo), OS junk and partial downloads, and empty folders. Videos, galleries and images Stash
+  knows are never touched. Removed files go to a hidden .stash-trash folder and are deleted for good after 14 days.
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/library_cleaner.py"
+interface: raw
+
+tasks:
+  - name: Preview cleanup
+    description: "Lists what would be removed (Stash log + report in the plugin's logs folder) - changes nothing"
+    defaultArgs:
+      mode: preview
+  - name: Clean up library
+    description: "Moves artwork/NFO, junk and partial files to .stash-trash, removes empty folders, empties trash older than the set days (the weekly job runs this)"
+    defaultArgs:
+      mode: clean
+  - name: Empty old trash
+    description: "Deletes cleanup runs older than 'Days to keep the trash' for good"
+    defaultArgs:
+      mode: purge
+  - name: Restore last cleanup
+    description: "Moves the files of the newest cleanup back to where they were"
+    defaultArgs:
+      mode: restore
+
+settings:
+  trashDays:
+    displayName: Days to keep the trash
+    description: "Removed files stay in <library>/.stash-trash for this many days, then they're deleted for good. Default 14."
+    type: NUMBER
+  keepSidecarsWithVideo:
+    displayName: Keep artwork / NFO next to existing videos
+    description: "On = only artwork/NFO whose video is gone (orphans) is removed - turn on if Jellyfin/Kodi/Plex reads this library. Off (default) = all artwork/NFO goes; Stash doesn't use it."
+    type: BOOLEAN
+  skipSidecars:
+    displayName: Don't remove artwork / NFO
+    description: "On = posters, backgrounds, performer images and .nfo files are left alone."
+    type: BOOLEAN
+  skipJunk:
+    displayName: Don't remove OS junk / partial files
+    description: "On = Thumbs.db, desktop.ini, .DS_Store, ._ files, *.part, *.!qB ... are left alone."
+    type: BOOLEAN
+  skipEmptyFolders:
+    displayName: Don't remove empty folders
+    description: "On = empty folders are left alone."
+    type: BOOLEAN
+  skipPaths:
+    displayName: Skip paths
+    description: "Comma-separated text; any folder whose path contains one of these is left alone (e.g. /data/media/whisparr/performers)."
+    type: STRING

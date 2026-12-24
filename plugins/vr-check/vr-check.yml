@@ -1,0 +1,46 @@
+name: VR Check
+description: >-
+  Checks that scenes tagged "Virtual Reality" really are VR videos (frame shape 2:1 / 1:1 / side-by-side,
+  spherical metadata, VR words in the file name, VR folder). Clearly flat files lose the tag; unclear ones
+  get "Review VR". Can also list VR files that are missing the tag. Every decision goes to a CSV.
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/vr_check.py"
+interface: raw
+
+tasks:
+  - name: Check Virtual Reality scenes
+    description: Every scene with the VR tag - flat files lose the tag, unclear ones get the review tag (Dry run = log + CSV only)
+    defaultArgs:
+      mode: check
+  - name: Report untagged VR scenes
+    description: Scenes WITHOUT the VR tag whose file is clearly VR (2:1, 1:1, side-by-side) - log + CSV; adds the tag when 'Tag untagged VR scenes' is on
+    defaultArgs:
+      mode: untagged
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log and write the CSV without changing any scene
+    type: BOOLEAN
+  vrTags:
+    displayName: VR tags
+    description: "Comma list of tags that mean VR. Default: Virtual Reality"
+    type: STRING
+  reviewTag:
+    displayName: Review tag
+    description: "Tag for scenes with mixed signals (e.g. a 16:9 file named _180_LR). Default: Review VR. Removed again when a later check finds the file clearly VR."
+    type: STRING
+  vrPaths:
+    displayName: VR folders
+    description: "Comma list of Stash paths whose files count as a VR hint. Default: /data/media/vr,/data2/media/whisparr/vr"
+    type: STRING
+  noFfprobe:
+    displayName: Don't read file metadata
+    description: Off (default) = before removing the tag, ffprobe checks the file for spherical / 3D metadata. On = judge by frame size and name only (faster).
+    type: BOOLEAN
+  tagUntagged:
+    displayName: Tag untagged VR scenes
+    description: On = 'Report untagged VR scenes' also adds the VR tag (first one in 'VR tags') to the clearly VR files it finds
+    type: BOOLEAN

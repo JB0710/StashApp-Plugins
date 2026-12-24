@@ -1,0 +1,194 @@
+name: Whisparr Sync
+description: >-
+  When you delete a scene in Stash, unmonitors it in Whisparr and adds a Whisparr
+  list exclusion so it is never downloaded or added again. Studios tagged "Block" in
+  Stash are added to Whisparr's studio exclusions (removed again when untagged).
+  Performers monitored in Whisparr get a green "Monitored" banner on their cards and page,
+  and can be imported into Stash. A "Delete & Block" action deletes scenes in Stash and
+  blocks them in Whisparr in one go. Performers tagged "Monitor" are monitored in Whisparr
+  (added if needed) with your quality profile, root folder, Monitor New Items and Search on Add. Matches by StashDB scene ID
+  (kept in a local map, because Stash forgets a scene's IDs once it is deleted),
+  falling back to the file path.
+version: 1.12.0
+exec:
+  - python
+  - "{pluginDir}/whisparr_sync.py"
+interface: raw
+
+ui:
+  javascript:
+    - whisparr-badge.js
+    - whisparr-delete-block.js
+    - whisparr-tag-exclude.js
+  css:
+    - whisparr-badge.css
+
+hooks:
+  - name: Whisparr - scene deleted
+    description: Unmonitor in Whisparr + add list exclusion
+    triggeredBy:
+      - Scene.Destroy.Post
+  - name: Whisparr - scene saved (map + Delete tag)
+    description: Remembers each scene's StashDB ID and file path (needed after a delete); when the Delete tag is added, blocks the scene in Whisparr and deletes it with its file
+    triggeredBy:
+      - Scene.Create.Post
+      - Scene.Update.Post
+  - name: Whisparr - performer tagged Monitor
+    description: Runs automatically when the Monitor tag is added to a performer (edit page or bulk edit) - monitors them in Whisparr, adding them if needed
+    triggeredBy:
+      - Performer.Create.Post
+      - Performer.Update.Post
+  - name: Whisparr - tag exclusion
+    description: A tag put under "Whisparr Exclude" is added to Whisparr's tag exclusions; taken out -> removed
+    triggeredBy:
+      - Tag.Create.Post
+      - Tag.Update.Post
+  - name: Whisparr - studio tagged Block / Monitor
+    description: Block tag added/removed -> Whisparr studio exclusion added/removed. Monitor tag added -> studio monitored in Whisparr (added if needed)
+    triggeredBy:
+      - Studio.Create.Post
+      - Studio.Update.Post
+
+tasks:
+  - name: Build scene map
+    description: Records StashDB ID + file path for every scene (run once after installing; hooks keep it current)
+    defaultArgs:
+      mode: build_map
+  - name: Sync blocked studios
+    description: Excludes every studio tagged Block in Whisparr, and removes exclusions this plugin made for studios no longer tagged
+    defaultArgs:
+      mode: sync_studios
+  - name: Import Whisparr-monitored performers
+    description: Creates Stash performers for everyone monitored in Whisparr (linked to StashDB), links a same-name Stash performer that has no StashDB link (if exactly one and birthdate/gender agree) and fills empty fields. Never overwrites. Dry run setting applies.
+    defaultArgs:
+      mode: import_performers
+  - name: Tag Whisparr-monitored performers
+    description: Adds the Monitor tag (or 'Tag for monitored performers') to every performer monitored in Whisparr, and the Monitor tag to every studio monitored in Whisparr (also done automatically with every banner refresh). With the Monitor tag nothing is removed.
+    defaultArgs:
+      mode: tag_performers
+  - name: Monitor tagged performers in Whisparr
+    description: Monitors every performer AND studio that has the Monitor tag (for ones tagged before the plugin was installed). Dry run setting applies.
+    defaultArgs:
+      mode: monitor_tagged
+  - name: Delete & block scenes tagged Delete
+    description: Blocks in Whisparr and deletes (with the file) every scene that has the Delete tag. Dry run setting applies.
+    defaultArgs:
+      mode: delete_tagged
+  - name: Read Whisparr tag exclusions
+    description: Reads the tags Whisparr excludes and puts the matching Stash tags under "Whisparr Exclude" (logs exclusions with no Stash tag)
+    defaultArgs:
+      mode: read_tag_exclusions
+  - name: Push tag exclusions to Whisparr
+    description: Adds every tag under "Whisparr Exclude" to Whisparr's tag exclusions (looks up StashDB IDs for tags without one)
+    defaultArgs:
+      mode: push_tag_exclusions
+  - name: Check Whisparr connection
+    description: Tests the Whisparr URL and API key and logs the result
+    defaultArgs:
+      mode: check
+
+settings:
+  whisparrUrl:
+    displayName: Whisparr URL
+    description: "Default http://whisparr-v3:6969 (same Docker network as Stash)"
+    type: STRING
+  whisparrApiKey:
+    displayName: Whisparr API key
+    description: Whisparr > Settings > General > API Key (install script fills this in)
+    type: STRING
+  alsoWhenFileKept:
+    displayName: Also when the file is kept
+    description: Off = only act when "Delete file" was ticked. On = also when only the Stash entry is removed.
+    type: BOOLEAN
+  removeFromWhisparr:
+    displayName: Remove from Whisparr instead of unmonitoring
+    description: Deletes the scene from Whisparr (files untouched) with an import exclusion, instead of keeping it unmonitored.
+    type: BOOLEAN
+  noExclusion:
+    displayName: Don't add list exclusion
+    description: Only unmonitor. Performer/studio monitoring may then add the scene again.
+    type: BOOLEAN
+  dryRun:
+    displayName: Dry run
+    description: Log what would be done in Whisparr without changing anything.
+    type: BOOLEAN
+  blockTagName:
+    displayName: Studio block tag
+    description: "Stash tag that blocks a studio in Whisparr. Default: Block"
+    type: STRING
+  blockChildStudios:
+    displayName: Also block child studios
+    description: Tagging a network/parent studio also excludes all its child studios.
+    type: BOOLEAN
+  unmonitorBlockedStudios:
+    displayName: Unmonitor existing scenes of blocked studios
+    description: Also unmonitors the studio and its scenes already in Whisparr (they are not re-monitored when untagged).
+    type: BOOLEAN
+  keepStudioExclusions:
+    displayName: Keep studio exclusions when untagged
+    description: Off = removing the Block tag removes the Whisparr exclusion this plugin added.
+    type: BOOLEAN
+  whisparrPublicUrl:
+    displayName: Whisparr address for your browser
+    description: "Used for the banner link, e.g. http://192.168.1.10:6969 (not the container name)"
+    type: STRING
+  showUnmonitoredBadge:
+    displayName: Also mark unmonitored performers
+    description: Performers and studios in Whisparr but not monitored get a grey "In Whisparr" banner.
+    type: BOOLEAN
+  hideNoStashIdBadge:
+    displayName: Hide the "No StashDB ID" banner
+    description: Performers and studios without a StashDB ID get a yellow "Unmatched" banner on their cards (performers above the rating banner, studios as a strip across the top) and a "No StashDB ID" label on their page. Tick to turn it off.
+    type: BOOLEAN
+  monitoredTag:
+    displayName: Tag for monitored performers
+    description: "Empty = the Monitor tag (recommended): the task tags every Whisparr-monitored performer with it, and never removes it."
+    type: STRING
+  monitorTagName:
+    displayName: "Monitor: tag"
+    description: "Stash performer tag that monitors the performer in Whisparr. Default: Monitor"
+    type: STRING
+  monitorQualityProfile:
+    displayName: "Monitor: quality profile"
+    description: "Whisparr quality profile name (spaces ignored). Default: HD - 1080p/4K"
+    type: STRING
+  monitorRootFolder:
+    displayName: "Monitor: root folder"
+    description: "Whisparr root folder for the performer. Default: /data/media/whisparr/performers"
+    type: STRING
+  monitorStudioRootFolder:
+    displayName: "Monitor: studio root folder"
+    description: "Whisparr root folder for studios tagged Monitor. Default: /data/media/whisparr/studios (must exist as a Whisparr root folder)"
+    type: STRING
+  monitorNoSearch:
+    displayName: "Monitor: no Search on Add"
+    description: Off = Search on Add is on (Whisparr searches for the performer's scenes as they are added).
+    type: BOOLEAN
+  unmonitorOnUntag:
+    displayName: "Monitor: unmonitor when the tag is removed"
+    description: Only for performers/studios this plugin monitored. Their scenes are left as they are.
+    type: BOOLEAN
+  noAutoLink:
+    displayName: "Import: don't link same-name performers"
+    description: Off = the import links a single same-name Stash performer without a StashDB link to the Whisparr performer (checks birthdate, gender, disambiguation). On = only report them (CHECK).
+    type: BOOLEAN
+  deleteTagName:
+    displayName: "Delete: tag"
+    description: "Scene tag that blocks the scene in Whisparr and deletes it in Stash WITH its file. Default: Delete"
+    type: STRING
+  deleteTagOff:
+    displayName: "Delete: switch the Delete tag off"
+    description: On = adding the tag does nothing (the Delete & Block button still works).
+    type: BOOLEAN
+  tagExcludeParent:
+    displayName: "Tag exclusions: parent tag"
+    description: "Stash tags under this parent are on Whisparr's tag exclusion list. Default: Whisparr Exclude"
+    type: STRING
+  tagExcludeNoMarker:
+    displayName: "Tag exclusions: don't use the parent tag"
+    description: On = only the button on the tag page and the red label; Stash's tag tree is left alone.
+    type: BOOLEAN
+  tagKeepOnUnmark:
+    displayName: "Tag exclusions: keep when taken out of the parent"
+    description: Off = taking a tag out of "Whisparr Exclude" removes its Whisparr exclusion.
+    type: BOOLEAN

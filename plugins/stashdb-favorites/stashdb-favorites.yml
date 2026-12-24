@@ -1,0 +1,40 @@
+name: StashDB Favorites
+description: >-
+  Syncs the performers you favorite (heart) in Stash to your StashDB account's favorites - right away when you
+  click the heart, plus a full sync task. Optional: also un-favorite on StashDB, and pull StashDB favorites into Stash.
+  Only performers linked to StashDB (StashDB ID) can be synced.
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/stashdb_favorites.py"
+interface: raw
+
+hooks:
+  - name: StashDB Favorites - heart clicked
+    description: Favorites / un-favorites the performer on StashDB when its heart changes in Stash
+    triggeredBy:
+      - Performer.Update.Post
+
+tasks:
+  - name: Sync favorites with StashDB
+    description: Every Stash favorite linked to StashDB is favorited on StashDB (+ the optional remove / pull settings)
+    defaultArgs:
+      mode: sync
+  - name: Report
+    description: Logs how many favorites are on StashDB, in Stash, and which Stash favorites aren't on StashDB yet
+    defaultArgs:
+      mode: report
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what would change without changing StashDB or Stash
+    type: BOOLEAN
+  removeUnfavorited:
+    displayName: Also remove on StashDB
+    description: On = performers you un-favorite in Stash are un-favorited on StashDB too (only performers in your Stash; other StashDB favorites stay). Off (default) = only adds.
+    type: BOOLEAN
+  pullFromStashDB:
+    displayName: Also pull from StashDB
+    description: On = performers favorited on StashDB get the heart in Stash too (full sync only). Takes precedence over 'Also remove on StashDB' in the full sync.
+    type: BOOLEAN

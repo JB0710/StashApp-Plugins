@@ -1,0 +1,4 @@
+/* Tag Images plugin - tag page button */
+.ti-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; }
+.ti-msg { font-size: 13px; opacity: .85; }
+.ti-msg.err { color: #ff7373; opacity: 1; }

@@ -1,0 +1,172 @@
+/* XXX Tube theme (v2.11.3: purple gradient #8b5cf6 -> #d946ef) for all of Stash (v2.11.6) - active while <html> has the class xt-theme
+   (on by default; plugin setting "Keep Stash's own look" turns it off). Same colours as the tube page. */
+html.xt-theme {
+  --xt-bg: #0b0d12; --xt-panel: #12161e; --xt-panel2: #191e28; --xt-line: rgba(255,255,255,.07);
+  --xt-text: #eef1f6; --xt-muted: #8b93a3; --xt-accent: #8b5cf6; --xt-accent2: #d946ef;
+  --xt-grad: linear-gradient(135deg, var(--xt-accent), var(--xt-accent2));
+  accent-color: var(--xt-accent);
+  color-scheme: dark;
+}
+html.xt-theme body, html.xt-theme .main, html.xt-theme #root { background: var(--xt-bg) !important; color: var(--xt-text); }
+
+/* top bar */
+html.xt-theme .navbar, html.xt-theme .navbar.bg-dark, html.xt-theme .top-nav {
+  background: rgba(11,13,18,.9) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--xt-line); box-shadow: none; }
+html.xt-theme .navbar .nav-link, html.xt-theme .navbar .btn { border-radius: 10px; }
+/* v2.11.1: Stash paints the menu part of the bar with its own .bg-dark (the grey block) - same dark as the bar */
+html.xt-theme .navbar .bg-dark, html.xt-theme .navbar .navbar-collapse, html.xt-theme .navbar .navbar-nav,
+html.xt-theme .navbar .navbar-buttons { background: transparent !important; box-shadow: none; }
+/* wide screens: menu buttons all one size with room between them; icons on the right spaced out */
+@media (min-width: 1200px) {
+  html.xt-theme .navbar .navbar-collapse .navbar-nav { gap: .7rem; align-items: center; }
+  html.xt-theme .navbar .navbar-collapse .nav-link { padding: .35rem 0; margin: 0; }
+  html.xt-theme .navbar .navbar-collapse .nav-link > a,
+  html.xt-theme .navbar .navbar-collapse .nav-link > a > .btn,
+  html.xt-theme .navbar .navbar-collapse .nav-link > .btn {
+    width: 8.75rem; min-height: 2.6rem; display: inline-flex !important; flex-direction: row !important;
+    align-items: center !important; justify-content: center !important; gap: .45rem; white-space: nowrap; }
+  html.xt-theme .navbar .navbar-collapse .nav-link > a > .btn { width: 100%; }
+  html.xt-theme .navbar .navbar-collapse .nav-link .xt-nav-logo { margin: 0 auto; }
+  html.xt-theme .navbar .navbar-buttons { gap: .6rem; align-items: center; }
+  html.xt-theme .navbar .navbar-buttons > * { margin-left: 0 !important; margin-right: 0 !important; }
+  html.xt-theme .navbar .navbar-brand { margin-right: 1.25rem; padding: .35rem 0; display: inline-flex; align-items: center; }
+  /* v2.11.2: the "Stash" home button the same size as the menu buttons */
+  html.xt-theme .navbar .navbar-brand a { display: inline-flex; }
+  html.xt-theme .navbar .navbar-brand .btn, html.xt-theme .navbar .navbar-brand .brand-link {
+    width: 8.75rem; min-height: 2.6rem; display: inline-flex !important; align-items: center; justify-content: center;
+    padding: .375rem .75rem; margin: 0; }
+}
+html.xt-theme .navbar .nav-link.active, html.xt-theme .navbar .btn.active, html.xt-theme .navbar a.active .btn {
+  background: rgba(139,92,246,.14) !important; color: #fff !important; box-shadow: inset 0 -2px 0 var(--xt-accent); }
+
+/* cards: scenes, performers, studios, tags, galleries, groups, settings sections */
+html.xt-theme .card {
+  background: var(--xt-panel) !important; border: 1px solid var(--xt-line) !important; border-radius: 16px;
+  box-shadow: none; color: var(--xt-text); transition: border-color .15s, box-shadow .15s, transform .15s; }
+html.xt-theme .grid-card:hover, html.xt-theme .scene-card:hover, html.xt-theme .performer-card:hover,
+html.xt-theme .studio-card:hover, html.xt-theme .tag-card:hover, html.xt-theme .gallery-card:hover, html.xt-theme .group-card:hover {
+  border-color: rgba(139,92,246,.5) !important; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+html.xt-theme .grid-card .thumbnail-section, html.xt-theme .scene-card .scene-card-preview { border-radius: 14px 14px 0 0; overflow: hidden; }
+html.xt-theme .card hr { border-color: var(--xt-line); }
+html.xt-theme .card-popovers .btn, html.xt-theme .card-popovers .minimal { color: var(--xt-muted); }
+html.xt-theme .card a, html.xt-theme .card .card-section-title { color: var(--xt-text); }
+html.xt-theme .text-muted, html.xt-theme .scene-card__date, html.xt-theme .card .extra-scene-info { color: var(--xt-muted) !important; }
+
+/* buttons */
+html.xt-theme .btn { border-radius: 10px; }
+html.xt-theme .btn-primary, html.xt-theme .btn-primary:not(:disabled):not(.disabled):active {
+  background: var(--xt-grad) !important; border: 0 !important; color: #fff !important; box-shadow: 0 4px 14px rgba(139,92,246,.25); }
+html.xt-theme .btn-primary:hover { filter: brightness(1.08); }
+html.xt-theme .btn-secondary, html.xt-theme .btn-outline-secondary {
+  background: var(--xt-panel2) !important; border: 1px solid var(--xt-line) !important; color: var(--xt-text) !important; }
+html.xt-theme .btn-secondary:hover, html.xt-theme .btn-outline-secondary:hover { background: #222938 !important; }
+html.xt-theme .btn-secondary.active, html.xt-theme .btn-group .btn.active { background: rgba(139,92,246,.18) !important; border-color: rgba(139,92,246,.5) !important; }
+html.xt-theme .btn-danger { background: #c0283f !important; border-color: #c0283f !important; }
+
+/* inputs, selects, toolbars */
+html.xt-theme .form-control, html.xt-theme .input-control, html.xt-theme .text-input, html.xt-theme select.form-control,
+html.xt-theme .react-select__control, html.xt-theme .react-select__menu, html.xt-theme .query-text-field {
+  background: var(--xt-panel2) !important; border: 1px solid var(--xt-line) !important; color: var(--xt-text) !important;
+  border-radius: 10px !important; box-shadow: none !important; }
+html.xt-theme .form-control:focus, html.xt-theme .react-select__control--is-focused {
+  border-color: rgba(139,92,246,.6) !important; box-shadow: 0 0 0 3px rgba(139,92,246,.15) !important; }
+html.xt-theme .react-select__option--is-focused { background: rgba(139,92,246,.15) !important; }
+html.xt-theme .react-select__single-value, html.xt-theme .react-select__input-container { color: var(--xt-text) !important; }
+html.xt-theme .react-select__multi-value { background: #232a36 !important; border-radius: 999px !important; }
+html.xt-theme .filtered-list-toolbar { gap: .4rem; }
+/* v2.11.2: the list toolbar (role=toolbar) in the page colour; more room around the active filter chips */
+html.xt-theme div[role="toolbar"], html.xt-theme .filtered-list-toolbar, html.xt-theme .filtered-list-toolbar.bg-dark {
+  background: var(--xt-bg) !important; border: 0; box-shadow: none; }
+html.xt-theme .wrap-tags.filter-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+  padding: .6rem .25rem .8rem; margin: .25rem 0 .5rem; }
+html.xt-theme .wrap-tags.filter-tags .tag-item { display: inline-flex; align-items: center; margin: 0;
+  padding: .4rem .5rem .4rem .75rem; font-size: .85rem; border-radius: 8px; }
+html.xt-theme .wrap-tags.filter-tags .tag-item .btn { margin: 0 0 0 .4rem; padding: 0 .35rem; min-height: 0; line-height: 1; }
+
+/* tags / badges */
+html.xt-theme .tag-item, html.xt-theme .badge-secondary {
+  background: var(--xt-panel2) !important; color: var(--xt-text) !important; border: 1px solid var(--xt-line); border-radius: 999px; }
+html.xt-theme .tag-item:hover { border-color: rgba(139,92,246,.5); }
+
+/* tabs, pagination, dropdowns, modals, popovers */
+html.xt-theme .nav-tabs { border-bottom-color: var(--xt-line); }
+html.xt-theme .nav-tabs .nav-link { border: 0; color: var(--xt-muted); }
+html.xt-theme .nav-tabs .nav-link.active { background: transparent; color: var(--xt-text); box-shadow: inset 0 -3px 0 var(--xt-accent); }
+html.xt-theme .pagination .page-link, html.xt-theme .pagination .btn { background: var(--xt-panel2); border-color: var(--xt-line); color: var(--xt-text); }
+html.xt-theme .pagination .active .page-link, html.xt-theme .pagination .btn.active { background: var(--xt-grad) !important; border-color: transparent; }
+html.xt-theme .dropdown-menu, html.xt-theme .popover, html.xt-theme .bp3-popover .bp3-popover-content, html.xt-theme .bp3-menu {
+  background: var(--xt-panel) !important; border: 1px solid var(--xt-line) !important; border-radius: 12px; color: var(--xt-text);
+  box-shadow: 0 16px 40px rgba(0,0,0,.55); }
+html.xt-theme .dropdown-item { color: var(--xt-text); }
+html.xt-theme .dropdown-item:hover, html.xt-theme .dropdown-item:focus { background: rgba(139,92,246,.15); color: #fff; }
+/* v2.11.4: room around dropdown entries (e.g. "Scrape with..." - its entries are purple buttons that touched) */
+html.xt-theme .dropdown-menu { padding: .5rem; }
+html.xt-theme .dropdown-menu > .dropdown-item, html.xt-theme .dropdown-menu > .btn.dropdown-item {
+  display: flex; align-items: center; width: 100%; margin: 0 0 .4rem; padding: .55rem 1rem; border-radius: 8px;
+  line-height: 1.3; min-height: 2.4rem; }
+html.xt-theme .dropdown-menu > .dropdown-item:last-child { margin-bottom: 0; }
+html.xt-theme .dropdown-menu > .dropdown-divider { margin: .4rem .25rem; }
+/* v2.11.5: performer / studio / tag page header - collapse button, favourite + link icons apart, same size */
+html.xt-theme h2 .name-icons { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-left: .9rem; vertical-align: middle; }
+html.xt-theme h2 .detail-expand-collapse { display: inline-flex; margin-left: .9rem; vertical-align: middle; }
+html.xt-theme h2 .name-icons .external-links-button { display: inline-flex; }
+html.xt-theme h2 .name-icons .btn, html.xt-theme h2 .detail-expand-collapse .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; height: 2.35rem; padding: .4rem .75rem; border-radius: 10px; }
+html.xt-theme h2 .whisparr-label, html.xt-theme h2 .pis-header-actions { margin-left: .9rem; vertical-align: middle; }
+/* v2.11.6: Edit / Auto tag / Merge / Submit to Stash-Box / Delete row (and the edit-mode row) - even gaps, same height */
+html.xt-theme .details-edit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+html.xt-theme .details-edit > * { margin: 0 !important; }
+html.xt-theme .details-edit > div:empty { display: none; }
+html.xt-theme .details-edit .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.4rem;
+  padding: .45rem 1rem; margin: 0; border-radius: 10px; }
+html.xt-theme .modal-content { background: var(--xt-panel) !important; border: 1px solid var(--xt-line); border-radius: 18px; color: var(--xt-text); }
+html.xt-theme .modal-header, html.xt-theme .modal-footer { border-color: var(--xt-line); }
+html.xt-theme .modal-backdrop.show { opacity: .7; }
+
+/* detail pages, settings, progress, tables */
+html.xt-theme .detail-header, html.xt-theme .detail-container { background: transparent; }
+html.xt-theme .progress { background: var(--xt-panel2); border-radius: 999px; }
+html.xt-theme .progress-bar { background: var(--xt-grad) !important; }
+html.xt-theme .table { color: var(--xt-text); }
+html.xt-theme .table td, html.xt-theme .table th { border-color: var(--xt-line); }
+html.xt-theme .table-striped tbody tr:nth-of-type(odd) { background: rgba(255,255,255,.025); }
+html.xt-theme .custom-control-input:checked ~ .custom-control-label::before { background: var(--xt-accent) !important; border-color: var(--xt-accent) !important; }
+html.xt-theme a:not(.btn):not(.nav-link):not(.dropdown-item) { color: #c4b5fd; }
+html.xt-theme .card a:not(.btn):not(.nav-link):not(.dropdown-item), html.xt-theme .navbar a:not(.btn):not(.nav-link):not(.dropdown-item),
+html.xt-theme .tag-item a:not(.btn):not(.nav-link):not(.dropdown-item) { color: inherit; }
+
+/* scrollbars */
+html.xt-theme * { scrollbar-color: #2a3140 transparent; }
+html.xt-theme ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.xt-theme ::-webkit-scrollbar-thumb { background: #2a3140; border-radius: 10px; border: 2px solid var(--xt-bg); }
+
+/* touch devices (iPad): bigger targets, no page zoom when typing */
+@media (pointer: coarse) {
+  html.xt-theme .form-control, html.xt-theme .react-select__control, html.xt-theme input { font-size: 16px !important; }
+  html.xt-theme .btn { min-height: 40px; }
+  html.xt-theme .navbar .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* v2.13.0: Career Length status badge (performer details; set by xxx-tube.js) - shown with or without the theme */
+.xt-career-badge { display: inline-block; margin-left: .6rem; padding: .1rem .6rem; border-radius: 999px; font-size: .78rem;
+  font-weight: 700; letter-spacing: .02em; line-height: 1.5; vertical-align: middle; }
+.xt-career-active { color: #052e16; background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,.75), 0 0 14px rgba(34,197,94,.45);
+  animation: xt-glow 2.4s ease-in-out infinite; }
+.xt-career-inactive { color: #3b1a00; background: #f59e0b; }
+@keyframes xt-glow { 0%, 100% { box-shadow: 0 0 5px rgba(34,197,94,.6), 0 0 10px rgba(34,197,94,.3); }
+  50% { box-shadow: 0 0 9px rgba(34,197,94,.95), 0 0 20px rgba(34,197,94,.55); } }
+@media (prefers-reduced-motion: reduce) { .xt-career-active { animation: none; } }
+
+/* ---------------- v2.14.1: favourite heart - no purple button, glowing pink heart when favourite */
+html.xt-theme .btn.favorite-button, html.xt-theme .btn.favorite-button.btn-primary,
+html.xt-theme .btn.favorite-button:hover, html.xt-theme .btn.favorite-button:focus, html.xt-theme .btn.favorite-button:active,
+html.xt-theme .btn.favorite-button.btn-primary:not(:disabled):not(.disabled):active {
+  background: none !important; box-shadow: none !important; border-color: transparent !important; }
+html.xt-theme .btn.favorite-button.not-favorite { color: rgba(191,204,214,.55) !important; }
+html.xt-theme .btn.favorite-button.not-favorite:hover { color: #f9a8d4 !important; }
+html.xt-theme .btn.favorite-button.favorite { color: #ff4fb4 !important; animation: xt-heart-glow 2.2s ease-in-out infinite; }
+@keyframes xt-heart-glow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255,79,180,.85)) drop-shadow(0 0 8px rgba(255,79,180,.45)); }
+  50%      { filter: drop-shadow(0 0 6px rgba(255,79,180,1))   drop-shadow(0 0 16px rgba(255,79,180,.7)); }
+}

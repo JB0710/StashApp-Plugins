@@ -1,0 +1,63 @@
+name: Cup Size & Stats from Babesbio
+description: >-
+  Reads performers' stats from babesbio.com (Personal Details + Physical Attributes: age, gender, career, platform,
+  country, height, hair, eyes, ethnicity, measurements, breast type, cup size, tattoos, piercings, plus birth date /
+  birthplace from the bio). Adds the cuptag-style tag "[Cup]: <size>" (under "[Cup]: Size"; DD = E/DD ...), fills
+  EMPTY Stash fields, saves every stat as a babesbio_* custom field and the babesbio link.
+version: 1.1.0
+exec:
+  - python
+  - "{pluginDir}/cup_size_babesbio.py"
+interface: raw
+
+tasks:
+  - name: Update performers from Babesbio
+    description: Female performers (no cup tag first, then most scenes), 'Performers per run' at a time; each is re-read after 'Re-check after (days)'
+    defaultArgs:
+      mode: run
+  - name: Test the page reader
+    description: Reads the babesbio page of 'Test performer', logs every stat and what would change; saves the page to the plugin's logs folder
+    defaultArgs:
+      mode: test
+  - name: Forget history
+    description: Clears the list of read performers so the next runs read everyone again
+    defaultArgs:
+      mode: reset
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what would change without saving anything
+    type: BOOLEAN
+  overwriteFields:
+    displayName: Overwrite Stash fields
+    description: Off (default) = only EMPTY Stash fields are filled (measurements also when they have no cup letter). On = babesbio's values replace Stash's.
+    type: BOOLEAN
+  noCustomFields:
+    displayName: Don't save custom fields
+    description: Off (default) = every babesbio stat is saved on the performer as a custom field babesbio_<stat> (babesbio_platform, babesbio_tattoos, babesbio_birthplace ...)
+    type: BOOLEAN
+  urlTemplate:
+    displayName: Page address
+    description: "Babesbio page for a performer; {slug} = name in lower case with dashes (Riley Reid -> riley-reid). Default: https://babesbio.com/model/{slug} - babesbio's search is tried when that page doesn't exist"
+    type: STRING
+  allGenders:
+    displayName: All genders
+    description: Off (default) = female performers only
+    type: BOOLEAN
+  maxPerformers:
+    displayName: Performers per run
+    description: Default 200
+    type: NUMBER
+  delaySeconds:
+    displayName: Pause between performers (seconds)
+    description: Default 3 - keep it slow so babesbio.com doesn't block the server
+    type: NUMBER
+  recheckDays:
+    displayName: Re-check after (days)
+    description: Each performer is read again after this many days (also those not found). Default 30.
+    type: NUMBER
+  testPerformer:
+    displayName: Test performer
+    description: "Name used by 'Test the page reader'. Default: Riley Reid"
+    type: STRING

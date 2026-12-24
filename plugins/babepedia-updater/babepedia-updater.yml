@@ -1,0 +1,112 @@
+name: Babepedia Updater
+description: >-
+  Updates the performers in your library from Babepedia, using the Babepedia
+  community scraper you already have installed. Finds each performer by their Babepedia
+  link, by the link built from their name, or by a name search, and only accepts an exact
+  name/alias match (and a matching birthdate, if the performer has one). Fills empty
+  fields only, unless "Overwrite" is on. Remembers who it checked, so re-runs are quick.
+version: 1.2.0
+url: https://github.com/stashapp/CommunityScrapers
+exec:
+  - python
+  - "{pluginDir}/babepedia_updater.py"
+interface: raw
+
+hooks:
+  - name: Babepedia Scrape tag
+    description: Adding the tag "Babepedia Scrape" to a performer scrapes Babepedia for them right away (in the background), then removes the tag
+    triggeredBy:
+      - Performer.Create.Post
+      - Performer.Update.Post
+
+tasks:
+  - name: Scrape performers tagged "Babepedia Scrape"
+    description: Scrapes every performer that still has the trigger tag (e.g. tagged while the plugin was off)
+    defaultArgs:
+      mode: scrape_tagged
+  - name: Update new performers
+    description: Performers this plugin has never checked (run this after adding performers)
+    defaultArgs:
+      mode: new
+  - name: Update all performers
+    description: Every performer not checked in the last 'Re-check after' days
+    defaultArgs:
+      mode: all
+  - name: Update performers without a Babepedia link
+    description: Only performers that have no babepedia.com URL yet
+    defaultArgs:
+      mode: nolink
+  - name: Retry not found / errors
+    description: Tries the performers that were not found, mismatched or failed last time
+    defaultArgs:
+      mode: retry
+  - name: Report
+    description: Logs a summary and writes not-found / mismatch lists to the plugin's logs folder (CSV)
+    defaultArgs:
+      mode: report
+  - name: Clear pause
+    description: Resume right away after a Cloudflare/Babepedia block (normally waits 'Pause after a block' hours)
+    defaultArgs:
+      mode: unpause
+  - name: Forget history
+    description: Clears the list of checked performers so the next run checks everyone again
+    defaultArgs:
+      mode: reset
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what would change without saving anything. Turn on for the first run.
+    type: BOOLEAN
+  overwrite:
+    displayName: Overwrite existing values
+    description: Off = only fill empty fields (safe). On = replace existing values with Babepedia's.
+    type: BOOLEAN
+  noImages:
+    displayName: Don't set images
+    description: Off = set Babepedia's image when the performer has no image (or always, with Overwrite).
+    type: BOOLEAN
+  addTags:
+    displayName: Add Babepedia tags
+    description: Adds the scraped tags that already exist in Stash (never creates new tags).
+    type: BOOLEAN
+  noNameSearch:
+    displayName: Exact link only (no name search)
+    description: Only use the performer's Babepedia link or the link built from the name. Safer for common names.
+    type: BOOLEAN
+  includeMale:
+    displayName: Also check male performers
+    description: Off = men are skipped (Babepedia only lists women - saves time and avoids wrong matches).
+    type: BOOLEAN
+  recheckDays:
+    displayName: Re-check after (days)
+    description: "'Update all performers' skips anyone checked within this many days. Default 30."
+    type: NUMBER
+  delaySeconds:
+    displayName: Delay between performers (seconds)
+    description: Be gentle with Babepedia / FlareSolverr. Default 3.
+    type: NUMBER
+  maxPerRun:
+    displayName: Max performers per run
+    description: 0 or empty = no limit. Useful to work through a big library in chunks.
+    type: NUMBER
+  onlyTag:
+    displayName: Only performers with tag
+    description: Optional. Limit runs to performers with this tag.
+    type: STRING
+  skipTag:
+    displayName: Skip performers with tag
+    description: "Performers with this tag are never touched. Default: Babepedia skip"
+    type: STRING
+  scrapeTagName:
+    displayName: Trigger tag
+    description: "Adding this tag to a performer scrapes them now; the tag is removed afterwards. Default: Babepedia Scrape"
+    type: STRING
+  scrapeFailTag:
+    displayName: Not-found tag
+    description: "Tag put on performers the trigger couldn't match (not found / birthdate mismatch / error). Default: Babepedia Not Found"
+    type: STRING
+  cooldownHours:
+    displayName: Pause after a block (hours)
+    description: When Babepedia/Cloudflare refuses requests (IP blocked, rate limit, challenge not solved) the plugin stops at once and pauses tasks and the tag trigger this long. Default 24.
+    type: NUMBER

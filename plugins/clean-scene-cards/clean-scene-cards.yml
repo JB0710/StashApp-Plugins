@@ -1,0 +1,49 @@
+name: Clean Scene Cards
+description: >-
+  Scene cards show only the picture, the title, the release date, the studio logo under the date, and quality (left) / duration (right) at the bottom. Hides the file path, the
+  description and the icon row (tags, performers, markers, galleries, groups, O count, organized).
+  Settings can bring single parts back or also hide the picture overlays.
+version: 1.4.0
+ui:
+  javascript:
+    - clean-scene-cards.js
+  css:
+    - clean-scene-cards.css
+
+settings:
+  showPath:
+    displayName: Show file path
+    description: "On = the file path stays on scene cards"
+    type: BOOLEAN
+  showDescription:
+    displayName: Show description
+    description: "On = the description (details) stays on scene cards"
+    type: BOOLEAN
+  showIcons:
+    displayName: Show icon row
+    description: "On = the row with tag / performer / marker / gallery counts stays on scene cards"
+    type: BOOLEAN
+  hideOverlays:
+    displayName: Also hide picture overlays
+    description: "On = also hides the studio logo, the resolution / duration / size labels and the rating banner on the picture"
+    type: BOOLEAN
+  noStudioBelowDate:
+    displayName: No studio logo under the date
+    description: "On = don't add the studio logo under the release date (v1.1.0 adds it by default)"
+    type: BOOLEAN
+  noParentLogo:
+    displayName: Don't use the parent studio's logo
+    description: "Off (default) = a studio without its own logo shows its parent studio's / network's logo under the date. On = show its name instead."
+    type: BOOLEAN
+  keepStudioOnPicture:
+    displayName: Keep studio logo on the picture
+    description: "On = the studio logo also stays in the corner of the picture (by default it moves under the date)"
+    type: BOOLEAN
+  noSpecsRow:
+    displayName: No quality / duration row
+    description: "On = don't add the quality (bottom left) and duration (bottom right) row at the bottom of the card"
+    type: BOOLEAN
+  keepSpecsOnPicture:
+    displayName: Keep quality / duration on the picture
+    description: "On = resolution, duration and file size also stay on the picture (by default they move to the bottom row)"
+    type: BOOLEAN

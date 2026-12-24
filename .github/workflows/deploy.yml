@@ -1,0 +1,50 @@
+name: Publish plugin source (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "build_site.py", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python3 build_site.py _site/main
+      - name: Landing page
+        run: |
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>StashApp Plugins</title>'
+            echo '<h1>StashApp Plugins</h1><p>Add this source in Stash (Settings &gt; Plugins &gt; Available Plugins &gt; Add Source):</p>'
+            echo "<pre>https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/main/index.yml</pre>"
+            echo "<p><a href=\"https://github.com/${GITHUB_REPOSITORY}\">Source code and READMEs</a></p>"
+          } > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

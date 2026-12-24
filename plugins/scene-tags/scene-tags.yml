@@ -1,0 +1,54 @@
+name: Scene Tags
+description: >-
+  Adds tags to scenes that have none, from StashDB and ThePornDB (by StashDB / ThePornDB ID, else by
+  fingerprints like the Scene Tagger). A site with no tags for a scene adds the marker tag
+  "No-Tags-StashDB" / "No-Tags-ThePornDB". Runs every 6 h from cron (see the README) or by hand.
+version: 1.0.1
+exec:
+  - python
+  - "{pluginDir}/scene_tags.py"
+interface: raw
+
+tasks:
+  - name: Add tags to scenes without tags
+    description: Scenes with no tags (newest first, 'Scenes per run' at a time) - StashDB first, then ThePornDB for scenes StashDB had no tags for (the 6-hour job runs this)
+    defaultArgs:
+      mode: run
+  - name: Re-check No-Tags scenes
+    description: Asks StashDB / ThePornDB again for scenes tagged No-Tags-StashDB / No-Tags-ThePornDB; tags found -> added and the marker removed (weekly from cron)
+    defaultArgs:
+      mode: recheck
+  - name: Report
+    description: Logs how many scenes have no tags and how many carry each marker tag
+    defaultArgs:
+      mode: report
+
+settings:
+  dryRun:
+    displayName: Dry run
+    description: Log what would change without saving anything (no tags created, no scenes changed)
+    type: BOOLEAN
+  noCreateTags:
+    displayName: Don't create tags
+    description: Off = tags StashDB / ThePornDB list that aren't in Stash yet are created. On = only tags already in Stash (matched by name or alias) are added.
+    type: BOOLEAN
+  alwaysBoth:
+    displayName: Always ask both sites
+    description: Off (default) = ThePornDB is only asked for scenes StashDB had no tags for. On = tags from both sites are added for every scene.
+    type: BOOLEAN
+  maxScenes:
+    displayName: Scenes per run
+    description: Maximum scenes checked per run (newest first). Default 500.
+    type: NUMBER
+  delaySeconds:
+    displayName: Pause between batches (seconds)
+    description: Pause after each batch of 20 scenes per site, to go easy on the sites. Default 1.
+    type: NUMBER
+  stashdbMarkerTag:
+    displayName: StashDB marker tag
+    description: "Tag for scenes StashDB has no tags for. Default: No-Tags-StashDB"
+    type: STRING
+  tpdbMarkerTag:
+    displayName: ThePornDB marker tag
+    description: "Tag for scenes ThePornDB has no tags for. Default: No-Tags-ThePornDB"
+    type: STRING

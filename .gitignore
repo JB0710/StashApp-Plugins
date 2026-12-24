@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+_site/
+logs/
+cache/
+*.lock
+.env

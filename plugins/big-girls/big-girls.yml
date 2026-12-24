@@ -1,0 +1,41 @@
+name: Big Girls
+description: >-
+  Tags the performers of chosen studios (default Plumper Pass, Pure BBW, Jeff's Models) with "Big Girls".
+  Female performers only by default (their male co-stars are left alone). Run it by hand or from cron (see the README).
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/big_girls.py"
+interface: raw
+
+tasks:
+  - name: Tag performers
+    description: Adds the tag to every matching performer of the studios that doesn't have it yet (the 6-hour job runs this)
+    defaultArgs:
+      mode: run
+  - name: Report
+    description: Logs the studios found, how many performers match and how many already carry the tag - changes nothing
+    defaultArgs:
+      mode: report
+
+settings:
+  studios:
+    displayName: Studios
+    description: "Comma-separated studio names (or aliases; case, spaces and punctuation don't matter, so Plumperpass = Plumper Pass). Sub-studios count too. Default: Plumper Pass, Pure BBW, Jeff's Models"
+    type: STRING
+  tagName:
+    displayName: Tag
+    description: "Tag added to the performers (created if missing). Default: Big Girls"
+    type: STRING
+  genders:
+    displayName: Genders
+    description: "Comma-separated performer genders to tag. Default: FEMALE. Others: TRANSGENDER_FEMALE, MALE, TRANSGENDER_MALE, INTERSEX, NON_BINARY"
+    type: STRING
+  includeNoGender:
+    displayName: Include performers without a gender
+    description: "Off (default) = performers whose gender isn't set are skipped (they can be male co-stars)."
+    type: BOOLEAN
+  dryRun:
+    displayName: Dry run
+    description: Log what would be tagged without changing anything
+    type: BOOLEAN

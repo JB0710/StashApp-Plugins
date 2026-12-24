@@ -1,0 +1,96 @@
+name: Performer Image Search
+description: Search multiple sources for performer images. Supports mainstream, JAV, male, and trans performers with configurable sources.
+version: 1.5.1-kljw.12
+url: https://github.com/carrotwaxr/stash-plugins
+
+# UI plugin - injects button and modal on performer pages
+ui:
+  javascript:
+    - performer-image-search.js
+    - pis-site-links.js
+  css:
+    - performer-image-search.css
+
+# Plugin settings configurable in Stash UI (Settings > Plugins)
+# Note: Stash doesn't support YAML defaults. Defaults are handled in JavaScript code.
+# Source toggles default to enabled (true) when not explicitly set, except DuckDuckGo, which defaults to off.
+settings:
+  defaultSearchSuffix:
+    displayName: Default Search Suffix
+    description: Text added after the performer's name in the query box (e.g., "pornstar solo"). Only DuckDuckGo uses the query box. Default is "pornstar".
+    type: STRING
+  defaultLayout:
+    displayName: Default Layout
+    description: Default aspect ratio filter. All, Portrait (ratio below 0.9), Landscape (above 1.1) or Square (0.9 to 1.1). Default is "All" (the installer sets Portrait). With Portrait, the gallery sources also drop landscape photos before sending them.
+    type: STRING
+  # Source toggles - enabled by default, except DuckDuckGo (handled in JS code)
+  enableBabepedia:
+    displayName: Enable Babepedia
+    description: Female performers only. Curated photos. Enabled by default.
+    type: BOOLEAN
+  enablePornPics:
+    displayName: Enable PornPics
+    description: Mainstream performers. Has male performers. Enabled by default.
+    type: BOOLEAN
+  enableFreeOnes:
+    displayName: Enable FreeOnes
+    description: Large database with male and trans performers. Enabled by default.
+    type: BOOLEAN
+  enableEliteBabes:
+    displayName: Enable EliteBabes
+    description: Female performers only. High-quality photosets. Enabled by default.
+    type: BOOLEAN
+  enableBoobpedia:
+    displayName: Enable Boobpedia
+    description: Female performers only. Wiki-style database. Enabled by default.
+    type: BOOLEAN
+  enableStashDB:
+    displayName: Enable StashDB
+    description: "StashDB performer images (uses the StashDB stash-box set up in Stash). The performer's StashDB link is used when it has one, otherwise an exact name / alias match. Enabled by default."
+    type: BOOLEAN
+  enableThePornDB:
+    displayName: Enable ThePornDB
+    description: "ThePornDB performer images (uses the ThePornDB stash-box set up in Stash). The performer's ThePornDB link is used when it has one, otherwise an exact name / alias match. Enabled by default."
+    type: BOOLEAN
+  enableHDPornPics:
+    displayName: Enable HDPornPics
+    description: hdpornpics.com galleries (PornPics sister site), 1280px photos. Enabled by default.
+    type: BOOLEAN
+  enableHotPornPhotos:
+    displayName: Enable HotPornPhotos
+    description: hotpornphotos.com galleries, full-size photos. Enabled by default.
+    type: BOOLEAN
+  enablePornPicturesHQ:
+    displayName: Enable PornPicturesHQ
+    description: pornpictureshq.com - photos of its own galleries plus gallery covers (up to 1200px). Enabled by default.
+    type: BOOLEAN
+  enableGlamFap:
+    displayName: Enable GlamFap
+    description: glamfap.com - the performer's galleries, 1280px photos (filtered by the gallery settings below). Enabled by default.
+    type: BOOLEAN
+  enableBabeSource:
+    displayName: Enable BabeSource
+    description: "babesource.com - the performer's galleries, full-size photos (filtered by the gallery settings below). Off by default - on 2026-12-23 the site refused requests from the Stash server (HTTP 410) although it loads in a browser, so it reports 'blocked'."
+    type: BOOLEAN
+  enablePicsX:
+    displayName: Enable Pics-X
+    description: pics-x.com - refused every visitor (HTTP 418) on 2026-12-23, so it only reports "blocked". Off by default.
+    type: BOOLEAN
+  minImageSize:
+    displayName: Gallery photos - minimum size (px)
+    description: "HD only: GlamFap, BabeSource and HotPornPhotos photos whose long side is smaller are left out. Default 1080; 0 = any size."
+    type: NUMBER
+  allowGroupPhotos:
+    displayName: Gallery photos - allow other people
+    description: "Off (default) = GlamFap, BabeSource and HotPornPhotos only use galleries of this performer alone (no other models, no sex / lesbian / couple / blowjob ... tags). On = all her galleries."
+    type: BOOLEAN
+  enableDuckDuckGo:
+    displayName: Enable DuckDuckGo Images
+    description: Web image search with SafeSearch off. It often gets rate-limited, so it is off by default.
+    type: BOOLEAN
+
+# Python backend for image search (called via runPluginOperation from JS)
+exec:
+  - python
+  - "{pluginDir}/image_search.py"
+interface: raw

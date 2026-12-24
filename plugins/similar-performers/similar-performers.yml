@@ -1,0 +1,14 @@
+name: Similar Performers
+description: >-
+  Shows BabeWiki's "Similar Performers" on the right of a performer's page (https://babewiki.com/performer/<name>).
+  Performers already in Stash are marked green and open in Stash; the others open on BabeWiki.
+version: 1.0.0
+exec:
+  - python
+  - "{pluginDir}/similar_performers.py"
+interface: raw
+ui:
+  javascript:
+    - similar-performers.js
+  css:
+    - similar-performers.css

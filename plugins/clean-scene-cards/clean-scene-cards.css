@@ -1,0 +1,43 @@
+/* Clean Scene Cards v1.2.0 - scene cards: picture + title + release date only.
+   The JS adds body classes from the plugin settings (csc-show-path, csc-show-desc, csc-show-icons, csc-hide-overlays). */
+
+/* file path */
+body:not(.csc-show-path) .scene-card .scene-card__details .file-path { display: none !important; }
+
+/* description */
+body:not(.csc-show-desc) .scene-card .scene-card__description { display: none !important; }
+
+/* icon row (tags, performers, markers, galleries, groups, O count, organized, copies) + its separator lines */
+body:not(.csc-show-icons) .scene-card .card-popovers,
+body:not(.csc-show-icons) .scene-card .card-section ~ hr,
+body:not(.csc-show-icons) .scene-card > hr,
+body:not(.csc-show-icons) .scene-card .scene-group-scene-number { display: none !important; }
+
+/* tidy spacing once the extra lines are gone */
+.scene-card .scene-card__details { margin-bottom: 0; }
+body:not(.csc-show-icons) .scene-card .card-section { padding-bottom: .5rem; }
+
+/* optional: overlays on the picture */
+body.csc-hide-overlays .scene-card .studio-overlay,
+body.csc-hide-overlays .scene-card .scene-specs-overlay,
+body.csc-hide-overlays .scene-card .rating-banner,
+body.csc-hide-overlays .scene-card .scene-interactive-speed-overlay { display: none !important; }
+
+/* v1.1.0 - studio logo under the release date (JS adds .csc-studio) */
+.scene-card .csc-studio { display: block; margin-top: .25rem; line-height: 0; }
+.scene-card .csc-studio a { display: inline-block; max-width: 70%; }
+.scene-card .csc-studio .csc-studio-logo { display: block; max-height: 32px; max-width: 100%; width: auto; height: auto;
+  object-fit: contain; object-position: left center; }
+.scene-card .csc-studio .csc-studio-name { line-height: 1.2; font-size: .85em; opacity: .8; color: inherit; }
+body.csc-no-studio .scene-card .csc-studio { display: none !important; }
+/* logo is now under the date -> not also on the picture (setting "Keep studio logo on the picture" brings it back) */
+body:not(.csc-no-studio):not(.csc-keep-studio-pic) .scene-card .studio-overlay { display: none !important; }
+
+/* v1.2.0 - quality (left) and duration (right) at the bottom of the card (JS adds .csc-specs) */
+.scene-card .card-section { display: flex; flex-direction: column; flex: 1 1 auto; }
+.scene-card .csc-specs { margin-top: auto; padding-top: .35rem; display: flex; justify-content: space-between;
+  align-items: center; font-size: .85em; font-weight: 600; opacity: .85; line-height: 1.2; }
+.scene-card .csc-specs .csc-res:empty, .scene-card .csc-specs .csc-dur:empty { visibility: hidden; }
+body.csc-no-specs .scene-card .csc-specs { display: none !important; }
+/* moved -> not also on the picture (setting "Keep quality/duration on the picture" brings it back) */
+body:not(.csc-no-specs):not(.csc-keep-specs-pic) .scene-card .scene-specs-overlay { display: none !important; }
