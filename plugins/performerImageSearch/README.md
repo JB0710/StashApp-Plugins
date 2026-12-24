@@ -33,7 +33,7 @@ Copy the `plugins/performerImageSearch` folder into Stash's `plugins` folder (e.
 
 ## How to use
 
-1. Open a performer, click **Search Images**, then **Search**.
+1. Open a performer and click **Search Images** - the search starts by itself. To search other words, edit the box and press Enter.
 2. Click a picture to preview it; **Set as Performer Image** saves it.
 
 ### Settings

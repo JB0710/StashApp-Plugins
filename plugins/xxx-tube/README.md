@@ -1,6 +1,6 @@
 # XXX Tube
 
-**Version 2.15.0** · plugin ID `xxx-tube`
+**Version 2.15.1** · plugin ID `xxx-tube`
 
 A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI.
 

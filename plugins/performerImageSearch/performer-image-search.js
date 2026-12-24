@@ -464,9 +464,9 @@
                 id="pis-search-query"
                 class="pis-input"
                 value="${escapeHtml(defaultQuery)}"
-                placeholder="Search query..."
+                placeholder="Search query... (Enter searches again)"
+                title="Change the words and press Enter to search again"
               />
-              <button class="pis-btn pis-btn-primary" onclick="window.pisSearch()">Search</button>
             </div>
 
             <div class="pis-filter-row">
@@ -484,7 +484,7 @@
 
           <div class="pis-modal-body">
             <div id="pis-results" class="pis-results">
-              <div class="pis-placeholder">Enter a search query and click Search</div>
+              <div class="pis-placeholder">Searching\u2026</div>
             </div>
           </div>
 
@@ -516,7 +516,6 @@
           window.pisSearch();
         }
       });
-      searchInput.focus();
     }
 
     // Add filter change handler - apply filters client-side (instant!)
@@ -524,6 +523,9 @@
     if (layoutSelect) layoutSelect.addEventListener("change", () => {
       if (allResults.length > 0) refreshGrid();
     });
+
+    // kljw.13: search right away when the dialog opens (no Search button any more; Enter in the box searches again)
+    window.pisSearch();
   }
 
   function previewIsOpen() {

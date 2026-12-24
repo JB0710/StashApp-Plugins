@@ -1,6 +1,6 @@
 # Clean Scene Cards
 
-**Version 1.4.0** · plugin ID `clean-scene-cards`
+**Version 1.4.1** · plugin ID `clean-scene-cards`
 
 Tidier scene cards: only the picture, title, release date, studio logo, and quality / duration at the bottom.
 
