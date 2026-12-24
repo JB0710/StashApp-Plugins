@@ -170,3 +170,10 @@ html.xt-theme .btn.favorite-button.favorite { color: #ff4fb4 !important; animati
   0%, 100% { filter: drop-shadow(0 0 3px rgba(255,79,180,.85)) drop-shadow(0 0 8px rgba(255,79,180,.45)); }
   50%      { filter: drop-shadow(0 0 6px rgba(255,79,180,1))   drop-shadow(0 0 16px rgba(255,79,180,.7)); }
 }
+
+/* ---------------- v2.14.2: performer "Details" clamped to 10 lines (+ Show more), Task Queue background */
+#performer-page .detail-item-value.details.xt-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10;
+  line-clamp: 10; overflow: hidden; }
+#performer-page .detail-item.details .xt-more { display: inline-block; margin-top: .35rem; font-weight: 700; font-size: .85rem; color: #c4b5fd; cursor: pointer; }
+#performer-page .detail-item.details .xt-more:hover { color: #f0abfc; text-decoration: none; }
+html.xt-theme .tasks-panel-queue { background-color: #0b0d12 !important; }

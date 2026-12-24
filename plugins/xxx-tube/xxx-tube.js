@@ -1,4 +1,4 @@
-// XXX Tube v2.14.1 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
+// XXX Tube v2.14.2 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
 // Sidebar: search, navigation (Home, Performers, Studios, sort shortcuts), featured Performers, Studios and Categories.
 // Featured = performers / tags with the custom field "Sidebar" = true (optional "SidebarAlias" = display name;
 // the same alias on several items groups them into one entry, "SidebarOrder" = position).
@@ -1235,6 +1235,35 @@
       const cls = "xt-career-badge xt-career-" + st, label = st === "active" ? "Active" : "Not Active";
       if (badge.className !== cls) badge.className = cls;
       if (badge.textContent !== label) badge.textContent = label;
+    });
+    // v2.14.2: long "Details" text shows 10 lines + "Show more" / "Show less"
+    document.querySelectorAll("#performer-page .detail-item-value.details").forEach(el => {
+      const item = el.parentElement;
+      let link = item.querySelector(":scope > .xt-more");
+      const key = String(el.textContent.length);
+      if (el.dataset.xtLen !== key) {                       // new or changed text: measure again
+        el.dataset.xtLen = key;
+        el.classList.remove("xt-clamp");
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || 21;
+        const long = el.scrollHeight > lh * 10.5;
+        el.dataset.xtLong = long ? "1" : "";
+        if (long && el.dataset.xtOpen !== "1") el.classList.add("xt-clamp");
+      }
+      if (el.dataset.xtLong !== "1") { if (link) link.remove(); return; }
+      if (!link) {
+        link = document.createElement("a");
+        link.href = "#"; link.className = "xt-more";
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          const open = el.dataset.xtOpen !== "1";
+          el.dataset.xtOpen = open ? "1" : "";
+          el.classList.toggle("xt-clamp", !open);
+          link.textContent = open ? "Show less" : "Show more";
+        });
+        item.appendChild(link);
+      }
+      const want = el.dataset.xtOpen === "1" ? "Show less" : "Show more";
+      if (link.textContent !== want) link.textContent = want;
     });
   }
   let detailsQueued = false;

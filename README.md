@@ -22,12 +22,12 @@ Updates show up in the same place when a plugin changes.
 | [Performer Image Search](plugins/performerImageSearch/README.md) | 1.5.1-kljw.12 | Search many sites for performer images from the performer page and set one as the performer image with a click. |
 | [Scene Performers](plugins/scene-performers/README.md) | 1.2.0 | Finds scenes without performers and adds the performers StashDB lists for them (fingerprint lookup, like the Scene Tagger). |
 | [Scene Tags](plugins/scene-tags/README.md) | 1.0.1 | Adds tags to scenes that have none, from StashDB and ThePornDB. |
-| [Similar Performers](plugins/similar-performers/README.md) | 1.0.0 | Shows BabeWiki's **Similar Performers** in a panel on the right of every performer page. |
+| [Similar Performers](plugins/similar-performers/README.md) | 1.1.0 | Shows BabeWiki's **Similar Performers** in a panel on the right of every performer page. |
 | [StashDB Favorites](plugins/stashdb-favorites/README.md) | 1.0.0 | Syncs the performers you favourite (heart) in Stash to your StashDB account's favourites. |
 | [Tag Images](plugins/tag-images/README.md) | 1.0.0 | Gives your tags a picture from your own library - nothing is downloaded from websites. |
 | [VR Check](plugins/vr-check/README.md) | 1.0.0 | Checks that scenes tagged *Virtual Reality* really are VR videos, and finds VR files that are missing the tag. |
 | [Whisparr Sync](plugins/whisparr-sync/README.md) | 1.12.0 | Connects Stash with [Whisparr](https://github.com/Whisparr/Whisparr) v3: what you delete or block in Stash stays out of Whisparr, and Whisparr's monitored performers show up in Stash. |
-| [XXX Tube](plugins/xxx-tube/README.md) | 2.14.1 | A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI. |
+| [XXX Tube](plugins/xxx-tube/README.md) | 2.14.2 | A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI. |
 
 Every plugin's README has its features, requirements, install steps, tasks and settings.
 

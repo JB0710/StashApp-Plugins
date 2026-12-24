@@ -1,4 +1,4 @@
-// Similar Performers v1.0.0 - "Similar Performers" from BabeWiki on the right of a performer's page header.
+// Similar Performers v1.1.0 - "Similar Performers" from BabeWiki on the right of a performer's page header.
 // The backend (similar_performers.py) reads https://babewiki.com/performer/<name> and marks who is in Stash.
 (function () {
   "use strict";
@@ -22,13 +22,17 @@
 
   function onlyLocal() { try { return localStorage.getItem(KEY_ONLY) === "1"; } catch (e) { return false; } }
 
+  // image_path comes back as http://localhost:9999/... (the backend talks to Stash on localhost) - keep only the path
+  const rel = u => String(u || "").replace(/^https?:\/\/[^/]+/i, "");
+
   function card(p) {
     const l = p.local;
-    const img = l && l.image_path && !/default=true/.test(l.image_path) ? l.image_path : p.image;
+    const own = l && l.image_path && !/default=true/.test(l.image_path) ? rel(l.image_path) : "";
+    const img = own || p.image;
     const href = l ? "/performers/" + l.id : p.url;
     const ext = l ? "" : ' target="_blank" rel="noopener noreferrer"';
     return `<a class="sp-card${l ? " sp-local" : ""}" href="${esc(href)}"${ext} title="${esc(l ? `${l.name} - in Stash (${l.scenes} scenes)` : `${p.name} - open on BabeWiki`)}">
-      <span class="sp-img"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <span class="sp-img"><img src="${esc(img)}" data-alt="${esc(own && p.image ? p.image : "")}" alt="" loading="lazy" referrerpolicy="no-referrer">
         ${l ? `<span class="sp-badge">${l.favorite ? "&#9829; " : ""}${l.scenes}</span>` : `<span class="sp-badge sp-ext">BW</span>`}</span>
       <span class="sp-name">${esc(l ? l.name : p.name)}</span>
       ${p.country ? `<span class="sp-country">${esc(p.country)}</span>` : ""}</a>`;
@@ -52,6 +56,16 @@
       cb.addEventListener("change", () => { try { localStorage.setItem(KEY_ONLY, cb.checked ? "1" : "0"); } catch (e) { /* */ } render(box, o, pid); });
     }
     box.querySelector(".sp-refresh").addEventListener("click", () => load(box, pid, true));
+    // a picture that can't be shown: try BabeWiki's picture, else hide the performer
+    box.querySelectorAll(".sp-img img").forEach(im => {
+      const bad = () => {
+        if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.src = a; return; }
+        const c = im.closest(".sp-card"); if (c) c.remove();
+      };
+      im.addEventListener("error", bad);
+      if (im.complete && im.src && !im.naturalWidth) bad();
+    });
+    fit(box);
     box.querySelectorAll("a.sp-local").forEach(a => a.addEventListener("click", e => {   // stay in the app (no reload)
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
@@ -75,6 +89,25 @@
     } finally { busy = ""; }
   }
 
+  // the panel reaches down to the tabs (Scenes / Galleries ...): as tall as the picture or the details, whichever is taller
+  function fit(box) {
+    const cont = box.parentElement;
+    if (!cont || window.innerWidth <= 1200) { box.style.height = ""; return; }
+    const kids = [...cont.children].filter(k => k !== box);
+    const bottom = Math.max(0, ...kids.map(k => k.getBoundingClientRect().bottom));
+    const top = box.getBoundingClientRect().top;
+    const h = Math.max(320, Math.round(bottom - top));
+    if (box.style.height !== h + "px") box.style.height = h + "px";
+  }
+  let ro = null;
+  function watch(box) {
+    if (ro) ro.disconnect();
+    ro = new ResizeObserver(() => fit(box));
+    [...box.parentElement.children].filter(k => k !== box).forEach(k => ro.observe(k));
+    fit(box);
+  }
+  window.addEventListener("resize", () => { const b = document.getElementById("sp-panel"); if (b) fit(b); });
+
   function tick() {
     const m = location.pathname.match(/^\/performers\/(\d+)(?:\/|$)/);
     const old = document.getElementById("sp-panel");
@@ -91,6 +124,7 @@
     box.id = "sp-panel"; box.dataset.pid = pid;
     const img = cont.querySelector(":scope > .detail-header-image");
     cont.insertBefore(box, img ? img.nextSibling : cont.firstChild);   // floats right, next to the details
+    watch(box);
     if (busy !== pid || lastId !== pid) load(box, pid, false);
     lastId = pid;
   }

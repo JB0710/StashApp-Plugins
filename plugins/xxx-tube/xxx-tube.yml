@@ -4,7 +4,7 @@ description: >-
   featured Performers, Studios and Categories (items with the custom field "Sidebar" = true; "SidebarAlias"
   = display name, the same alias groups items). Buttons on the Tags, Performers and Studios pages pick them.
   Video grid with hover previews, quality / duration badges, endless scrolling.
-version: 2.14.1
+version: 2.14.2
 exec:                       # v2.14.0: tag_groups.py answers the "Suggest groups" dialog
   - python
   - "{pluginDir}/tag_groups.py"

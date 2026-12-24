@@ -1,6 +1,6 @@
 # Similar Performers
 
-**Version 1.0.0** · plugin ID `similar-performers`
+**Version 1.1.0** · plugin ID `similar-performers`
 
 Shows BabeWiki's **Similar Performers** in a panel on the right of every performer page.
 
@@ -11,6 +11,7 @@ Shows BabeWiki's **Similar Performers** in a panel on the right of every perform
 
 - Reads `https://babewiki.com/performer/<name>` (then each alias) on the Stash server and lists the similar performers (up to 18) with picture and country.
 - Performers already in your library get a green frame and their scene count (♥ = favourite) and open in Stash; the others are marked **BW** and open on BabeWiki in a new tab.
+- The panel is as tall as the performer header (down to the Scenes / Galleries tabs), 3 pictures per row, no scroll bar; a picture that can't be shown is replaced by BabeWiki's, otherwise that performer is hidden.
 - **only in Stash** checkbox hides the ones you don't have; ↻ reads BabeWiki again.
 - Answers are cached for 7 days (not found: 1 day). Narrow windows show the panel under the details.
 

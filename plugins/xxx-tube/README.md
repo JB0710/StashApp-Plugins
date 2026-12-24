@@ -1,6 +1,6 @@
 # XXX Tube
 
-**Version 2.14.1** · plugin ID `xxx-tube`
+**Version 2.14.2** · plugin ID `xxx-tube`
 
 A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI.
 
@@ -17,7 +17,7 @@ A YouTube-style browsing tab for your Stash scenes, plus an optional purple them
 - Featured items come from a custom field (default `Sidebar` = true). `SidebarAlias` sets the display name; items with the same alias are merged into one entry (e.g. several tags into one *Category*).
 - **Categories / Performers / Studios** buttons on the Tags, Performers and Studios pages to pick featured items.
 - **Suggest groups** (Tags page): suggests groups of similar tags - by shared words (Blowjob, Blowjob - POV ...) and by StashDB tag categories (Hair Color, Clothing ...). Untick, rename, **Save group**. Nothing changes until you save.
-- Theme (on by default, setting *Keep Stash's own look* turns it off): purple gradient buttons, glowing pink favourite heart, *Breasts* label instead of *Fake Tits*, a green **Active** / orange **Not Active** badge next to Career Length.
+- Theme (on by default, setting *Keep Stash's own look* turns it off): purple gradient buttons, glowing pink favourite heart, *Breasts* label instead of *Fake Tits*, a green **Active** / orange **Not Active** badge next to Career Length, long performer *Details* shortened to 10 lines with **Show more**.
 
 ## Requirements
 
