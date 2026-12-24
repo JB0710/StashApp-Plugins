@@ -1,4 +1,4 @@
-// XXX Tube v2.14.3 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
+// XXX Tube v2.15.0 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
 // Sidebar: search, navigation (Home, Performers, Studios, sort shortcuts), featured Performers, Studios and Categories.
 // Featured = performers / tags with the custom field "Sidebar" = true (optional "SidebarAlias" = display name;
 // the same alias on several items groups them into one entry, "SidebarOrder" = position).
@@ -251,6 +251,7 @@
   }
   function vrMode(st, cfg, favTab) {
     if (st.view === "vr") return "only";
+    if (st.view === "shorts") return "hide";
     if (truthy(cfg && cfg.vrHideEverywhere)) return "hide";
     const own = st.q || st.perf || st.studio || st.view === "favorites" || st.view === "favstudios" || st.view === "movies" || st.view === "pcat";   // search + people/studio pages show VR too
     return own ? "" : "hide";
@@ -378,7 +379,7 @@
   function readUrl() {
     const p = new URLSearchParams(window.location.search);
     return { q: p.get("q") || "", tag: p.get("tag") || "", perf: p.get("perf") || "", studio: p.get("studio") || "", pcat: p.get("pcat") || "",
-             view: ["performers", "studios", "favorites", "favstudios", "pcat", "vr", "movies"].includes(p.get("view")) ? p.get("view") : "", sort: SORTS[p.get("sort")] ? p.get("sort") : "latest" };
+             view: ["performers", "studios", "favorites", "favstudios", "pcat", "vr", "movies", "shorts"].includes(p.get("view")) ? p.get("view") : "", sort: SORTS[p.get("sort")] ? p.get("sort") : "latest" };
   }
   function writeUrl(st) {
     const p = new URLSearchParams();
@@ -409,6 +410,11 @@
     chev: "M6 9l6 6 6-6",
     sort: "M3 6h13M3 12h9M3 18h5M17 8v12M14 17l3 3 3-3",
     back: "M19 12H5M12 19l-7-7 7-7",
+    shorts: "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 9l5 3-5 3z",
+    mute: "M11 5L6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6",
+    sound: "M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14",
+    up: "M18 15l-6-6-6 6",
+    down: "M6 9l6 6 6-6",
     building: "M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 7h4M8 11h4M8 15h4",
   };
   const Icon = ({ n, size }) => h("svg", { className: "xt-svg", width: size || 20, height: size || 20, viewBox: "0 0 24 24",
@@ -536,6 +542,7 @@
                        onKeyDown: e => { if (e.key === "Escape") { setText(""); set({ q: "" }); } } })),
         h("nav", { className: "xt-navs" },
           nav("home", "Home", "home", plain && st.sort === "latest", () => set(Object.assign({}, clear, { sort: "latest" }))),
+          nav("shorts", "Shorts", "shorts", st.view === "shorts", () => set(Object.assign({}, clear, { view: "shorts" }))),
           nav("vr", "VR", "vr", st.view === "vr", () => set(Object.assign({}, clear, { view: "vr" }))),
           nav("movies", "Movies", "film", st.view === "movies", () => set(Object.assign({}, clear, { view: "movies" }))),
           nav("perfs", "Performers", "users", st.view === "performers", () => set(Object.assign({}, clear, { view: "performers" }))),
@@ -693,6 +700,120 @@
       tab === "all" ? h("div", { ref: sentinel, className: "xt-sentinel" }, loading ? "Loading\u2026" : "") : null);
   }
 
+  // ------------------------------------------------------------------ v2.15.0: Shorts (TikTok-style)
+  // Random scenes of 10 minutes or less (setting "Shorts - max minutes"), one per screen. Swipe up / down (touch),
+  // mouse wheel, arrow keys or the buttons move one scene; the visible one plays (looping), the rest are paused and
+  // only the neighbours keep their video loaded. Starts muted (browsers block sound until you interact) - tap the
+  // speaker to turn sound on, it stays on. Tap the video = pause / play. VR scenes are left out.
+  let shortsMuted = true;
+  function Shorts({ cfg, onPerf, onStudio }) {
+    const maxMin = Math.max(1, Number(cfg.shortsMaxMinutes) || 10);
+    const [items, setItems] = useState([]);
+    const [count, setCount] = useState(0);
+    const [cur, setCur] = useState(0);
+    const [muted, setMuted] = useState(shortsMuted);
+    const [paused, setPaused] = useState(false);
+    const [err, setErr] = useState("");
+    const box = useRef(null), seed = useRef(Math.floor(Math.random() * 1e8)), page = useRef(0), busy = useRef(false);
+    const vids = useRef({}), lock = useRef(0);
+    const loadMore = useCallback(async () => {
+      if (busy.current) return;
+      busy.current = true;
+      try {
+        const sf = { duration: { value: 15, value2: maxMin * 60, modifier: "BETWEEN" } };   // 15 s .. max minutes
+        const vf = vrFilter(await vrSpec(cfg), "hide");
+        if (vf) sf.AND = vf;
+        page.current += 1;
+        const d = await gql(`query($f: FindFilterType, $sf: SceneFilterType) { findScenes(filter: $f, scene_filter: $sf) {
+            count scenes { ${SCENE_FIELDS} paths { stream } } } }`,
+          { f: { page: page.current, per_page: 12, sort: `random_${seed.current}` }, sf });
+        setCount(d.findScenes.count);
+        setItems(old => old.concat(d.findScenes.scenes.filter(x => !old.some(o => o.id === x.id))));
+      } catch (e) { setErr(e.message); }
+      busy.current = false;
+    }, [cfg, maxMin]);
+    useEffect(() => { loadMore(); }, [loadMore]);
+    // fill the space under the top bar
+    useEffect(() => {
+      const fit = () => { const b = box.current; if (!b) return;
+        const top = b.getBoundingClientRect().top + window.scrollY;
+        b.style.height = Math.max(320, window.innerHeight - top - 8) + "px"; };
+      fit(); window.addEventListener("resize", fit);
+      return () => window.removeEventListener("resize", fit);
+    }, [items.length > 0]);
+    // which one is on screen
+    useEffect(() => {
+      const b = box.current; if (!b) return;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio > 0.6) setCur(Number(e.target.dataset.i));
+      }), { root: b, threshold: [0.6] });
+      b.querySelectorAll(".xt-short").forEach(el => io.observe(el));
+      return () => io.disconnect();
+    }, [items.length]);
+    useEffect(() => { if (items.length && cur >= items.length - 4 && items.length < count) loadMore(); }, [cur, items.length, count]);
+    // play the visible one, pause the others
+    useEffect(() => {
+      setPaused(false);
+      Object.entries(vids.current).forEach(([i, v]) => {
+        if (!v) return;
+        if (Number(i) === cur) { v.muted = shortsMuted; const p = v.play(); if (p) p.catch(() => {}); }
+        else { v.pause(); }
+      });
+    }, [cur, items.length]);
+    const go = useCallback(d => {
+      const b = box.current; if (!b) return;
+      const n = Math.max(0, Math.min(items.length - 1, cur + d));
+      const el = b.querySelector(`.xt-short[data-i="${n}"]`);
+      if (el) b.scrollTo({ top: el.offsetTop, behavior: "smooth" });
+    }, [cur, items.length]);
+    // mouse wheel / keys: one scene per gesture
+    useEffect(() => {
+      const b = box.current; if (!b) return;
+      const onWheel = e => { e.preventDefault(); const t = Date.now(); if (t - lock.current < 650 || Math.abs(e.deltaY) < 8) return; lock.current = t; go(e.deltaY > 0 ? 1 : -1); };
+      const onKey = e => {
+        if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
+        if (e.key === "ArrowDown" || e.key === "j" || e.key === "PageDown") { e.preventDefault(); go(1); }
+        else if (e.key === "ArrowUp" || e.key === "k" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+        else if (e.key === " ") { e.preventDefault(); toggle(); }
+        else if (e.key === "m") toggleMute();
+      };
+      b.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("keydown", onKey);
+      return () => { b.removeEventListener("wheel", onWheel); window.removeEventListener("keydown", onKey); };
+    });
+    const toggle = () => { const v = vids.current[cur]; if (!v) return; if (v.paused) { v.play().catch(() => {}); setPaused(false); } else { v.pause(); setPaused(true); } };
+    const toggleMute = () => { shortsMuted = !shortsMuted; setMuted(shortsMuted); const v = vids.current[cur]; if (v) { v.muted = shortsMuted; if (!shortsMuted) v.play().catch(() => {}); } };
+    if (err) return h("div", { className: "xt-error" }, err);
+    if (!items.length) return h("div", { className: "xt-empty" }, busy.current || !count ? "Loading shorts\u2026" : `No scenes of ${maxMin} minutes or less.`);
+    return h("div", { className: "xt-shorts-wrap" },
+      h("div", { className: "xt-shorts", ref: box },
+        items.map((s, i) => {
+          const near = Math.abs(i - cur) <= 1, f = (s.files || [])[0] || {};
+          const src = s.paths.stream;
+          return h("section", { key: s.id, className: "xt-short", "data-i": i },
+            near ? h("video", { ref: v => { vids.current[i] = v; }, className: "xt-short-video", src, poster: s.paths.screenshot,
+                                playsInline: true, loop: true, muted: muted, preload: i === cur ? "auto" : "metadata",
+                                onClick: toggle,
+                                onError: e => { const v = e.target; if (!v.dataset.tried) { v.dataset.tried = "1"; v.src = src.replace(/\/stream(\?|$)/, "/stream.mp4$1"); } },
+                                onTimeUpdate: e => { const v = e.target, bar = v.parentNode && v.parentNode.querySelector(".xt-short-bar i");
+                                  if (bar && v.duration) bar.style.width = (100 * v.currentTime / v.duration) + "%"; } })
+                 : h("img", { className: "xt-short-video", src: s.paths.screenshot, alt: "", loading: "lazy" }),
+            i === cur && paused ? h("div", { className: "xt-short-paused", onClick: toggle }, "\u25B6") : null,
+            h("div", { className: "xt-short-info" },
+              s.studio ? h("button", { className: "xt-short-studio", onClick: () => onStudio(s.studio.id) }, s.studio.name) : null,
+              h(Link, { to: `/scenes/${s.id}`, className: "xt-short-title" }, titleOf(s)),
+              (s.performers || []).length ? h("div", { className: "xt-short-perfs" },
+                s.performers.map(p => h("button", { key: p.id, onClick: () => onPerf(p.id) }, p.name))) : null,
+              h("div", { className: "xt-short-meta" }, [fmtDur(f.duration), quality(f)].filter(Boolean).join(DOT))),
+            h("div", { className: "xt-short-bar" }, h("i")));
+        })),
+      h("div", { className: "xt-short-side" },
+        h("button", { title: muted ? "Sound on (m)" : "Mute (m)", onClick: toggleMute }, h(Icon, { n: muted ? "mute" : "sound", size: 22 })),
+        h("button", { title: "Previous (\u2191)", onClick: () => go(-1), disabled: cur === 0 }, h(Icon, { n: "up", size: 22 })),
+        h("button", { title: "Next (\u2193)", onClick: () => go(1) }, h(Icon, { n: "down", size: 22 })),
+        h("span", { className: "xt-short-count" }, `${cur + 1} / ${count.toLocaleString()}`)));
+  }
+
   function XxxTube() {
     const [st, setSt] = useState(readUrl);
     const [cfg, setCfg] = useState(null);
@@ -820,7 +941,7 @@
     const pHead = fperf ? { name: fperf.label, img: fperf.image, sub: fperf.group ? fperf.group.join(", ") : "", link: fperf.ids.length === 1 ? KINDS.performer.stashLink(fperf.ids[0]) : null }
                 : perfInfo ? { name: perfInfo.name, img: realImg(perfInfo.image_path), sub: "", link: KINDS.performer.stashLink(perfInfo.id) } : null;
     const pc = st.view === "pcat" && pcats ? pcats.find(e => e.key === st.pcat) : null;
-    const heading = st.view === "performers" ? "Performers" : st.view === "favorites" ? "Favorite Performers" : st.view === "favstudios" ? "Favorite Studios" : st.view === "pcat" ? (pc ? pc.label : "Performers") : st.view === "studios" ? "Studios" : st.view === "vr" ? "VR" : st.view === "movies" ? "Movies" : st.q ? `Results for \u201c${st.q}\u201d` : st.perf ? (pHead ? pHead.name : "Performer")
+    const heading = st.view === "performers" ? "Performers" : st.view === "favorites" ? "Favorite Performers" : st.view === "favstudios" ? "Favorite Studios" : st.view === "pcat" ? (pc ? pc.label : "Performers") : st.view === "studios" ? "Studios" : st.view === "vr" ? "VR" : st.view === "movies" ? "Movies" : st.view === "shorts" ? "Shorts" : st.q ? `Results for \u201c${st.q}\u201d` : st.perf ? (pHead ? pHead.name : "Performer")
                   : cat ? cat.label : st.sort === "latest" ? "Home" : SORTS[st.sort].label;
     const chips = Object.entries(SORTS).map(([k, v]) =>
       h("button", { key: k, className: "xt-chip" + (st.sort === k ? " xt-active" : ""), onClick: () => set({ sort: k }) }, h(Icon, { n: v.icon, size: 15 }), v.label));
@@ -856,7 +977,9 @@
           h("div", { className: "xt-seg" },
             h("button", { className: favTab === "performers" ? "xt-active" : "", onClick: () => setFavTab("performers") }, st.view === "favstudios" ? "Studios" : "Performers"),
             h("button", { className: favTab === "videos" ? "xt-active" : "", onClick: () => setFavTab("videos") }, "Latest videos"))) : null,
-        !feed
+        st.view === "shorts"
+          ? (cfg ? h(Shorts, { cfg, onPerf, onStudio }) : null)
+          : !feed
           ? (cfg ? h(EntityView, { kind: st.view === "studios" || st.view === "favstudios" ? "studio" : "performer", cfg,
                                    favorites: st.view === "favorites" || st.view === "favstudios", pcat: st.view === "pcat" ? pc : null,
                                    featured: st.view === "studios" || st.view === "favstudios" ? studs : perfs,

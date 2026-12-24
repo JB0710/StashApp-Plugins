@@ -332,3 +332,39 @@
    squeezed to 0 px: the plate's width came from the image's max-width:100%, which had nothing to resolve against) */
 .xt-studio .xt-logo { flex: 0 0 auto; min-width: max-content; }
 .xt-logo img { height: 18px; width: auto; max-width: 84px; max-height: none; }
+
+/* ---------------- v2.15.0: Shorts (TikTok-style, one scene per screen, swipe up / down) */
+.xt-shorts-wrap { position: relative; display: flex; justify-content: center; gap: 1rem; }
+.xt-shorts { position: relative; width: min(100%, 1100px); height: calc(100vh - 140px); overflow-y: auto;
+  scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; border-radius: 16px; background: #000; }
+.xt-shorts::-webkit-scrollbar { display: none; }
+.xt-short { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #000;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.xt-short-video { width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
+.xt-short-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.2rem 1.3rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.85)); pointer-events: none; }
+.xt-short-info > * { pointer-events: auto; }
+.xt-short-studio { background: rgba(139,92,246,.85); color: #fff; border: 0; border-radius: 999px; padding: .2rem .75rem;
+  font-size: .78rem; font-weight: 800; margin-bottom: .45rem; cursor: pointer; }
+.xt-short-title { display: block; color: #fff !important; font-size: 1.15rem; font-weight: 800; line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8); text-decoration: none !important; max-width: 80%; }
+.xt-short-perfs { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin-top: .35rem; }
+.xt-short-perfs button { background: none; border: 0; padding: 0; color: #f0abfc; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.xt-short-perfs button:hover { text-decoration: underline; }
+.xt-short-meta { color: #d1d5db; font-size: .8rem; margin-top: .3rem; }
+.xt-short-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); }
+.xt-short-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8b5cf6, #d946ef); }
+.xt-short-paused { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 4.5rem; color: rgba(255,255,255,.85); text-shadow: 0 2px 12px rgba(0,0,0,.7); cursor: pointer; }
+.xt-short-side { display: flex; flex-direction: column; justify-content: center; gap: .8rem; }
+.xt-short-side button { width: 3rem; height: 3rem; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+.xt-short-side button:hover:not(:disabled) { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
+.xt-short-side button:disabled { opacity: .35; cursor: default; }
+.xt-short-count { color: #9ca3af; font-size: .75rem; text-align: center; }
+@media (max-width: 960px), (pointer: coarse) {
+  .xt-shorts { width: 100%; border-radius: 0; }
+  .xt-short-side { position: absolute; right: .6rem; bottom: 6rem; z-index: 2; }
+  .xt-short-side button { width: 2.7rem; height: 2.7rem; background: rgba(0,0,0,.45); }
+  .xt-short-side .xt-short-count { display: none; }
+}

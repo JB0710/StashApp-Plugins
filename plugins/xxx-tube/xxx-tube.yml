@@ -4,7 +4,7 @@ description: >-
   featured Performers, Studios and Categories (items with the custom field "Sidebar" = true; "SidebarAlias"
   = display name, the same alias groups items). Buttons on the Tags, Performers and Studios pages pick them.
   Video grid with hover previews, quality / duration badges, endless scrolling.
-version: 2.14.3
+version: 2.15.0
 exec:                       # v2.14.0: tag_groups.py answers the "Suggest groups" dialog
   - python
   - "{pluginDir}/tag_groups.py"
@@ -62,6 +62,10 @@ settings:
     displayName: Movies tag
     description: "Scenes with this tag (or its sub-tags) are listed under Movies. Default: Movie (name or alias, upper/lower case doesn't matter)"
     type: STRING
+  shortsMaxMinutes:
+    displayName: Shorts - max minutes
+    description: "The Shorts page plays random scenes up to this long. Default 10."
+    type: NUMBER
   groupMinScenes:
     displayName: Suggest groups - min scenes
     description: "The 'Suggest groups' dialog (Tags page) only looks at tags used in at least this many scenes. Default 10."
