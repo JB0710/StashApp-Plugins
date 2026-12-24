@@ -327,3 +327,8 @@
 .xt-g-tag.xt-g-other { opacity: .65; }
 .xt-g-count { color: #8b93a3; font-size: .72rem; }
 .xt-g-more { align-self: center; }
+
+/* ---------------- v2.14.3: studio logo next to the studio name never collapses (very wide logos like 300x29 were
+   squeezed to 0 px: the plate's width came from the image's max-width:100%, which had nothing to resolve against) */
+.xt-studio .xt-logo { flex: 0 0 auto; min-width: max-content; }
+.xt-logo img { height: 18px; width: auto; max-width: 84px; max-height: none; }

@@ -1,4 +1,4 @@
-// XXX Tube v2.14.2 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
+// XXX Tube v2.14.3 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
 // Sidebar: search, navigation (Home, Performers, Studios, sort shortcuts), featured Performers, Studios and Categories.
 // Featured = performers / tags with the custom field "Sidebar" = true (optional "SidebarAlias" = display name;
 // the same alias on several items groups them into one entry, "SidebarOrder" = position).
