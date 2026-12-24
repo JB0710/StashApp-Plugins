@@ -19,7 +19,7 @@ Updates show up in the same place when a plugin changes.
 | [Clean Scene Cards](plugins/clean-scene-cards/README.md) | 1.4.1 | Tidier scene cards: only the picture, title, release date, studio logo, and quality / duration at the bottom. |
 | [Cup Size & Stats from Babesbio](plugins/cup-size-babesbio/README.md) | 1.1.0 | Reads performers' stats from babesbio.com and adds a cup-size tag, fills empty Stash fields and saves every stat as a custom field. |
 | [Library Cleaner](plugins/library-cleaner/README.md) | 1.0.0 | Removes what Stash doesn't need from its library folders: artwork / NFO sidecar files, OS junk, partial downloads and empty folders. |
-| [Performer Image Search](plugins/performerImageSearch/README.md) | 1.5.1-kljw.12 | Search many sites for performer images from the performer page and set one as the performer image with a click. |
+| [Performer Image Search](plugins/performerImageSearch/README.md) | 1.5.1-kljw.13 | Search many sites for performer images from the performer page and set one as the performer image with a click. |
 | [Scene Performers](plugins/scene-performers/README.md) | 1.2.0 | Finds scenes without performers and adds the performers StashDB lists for them (fingerprint lookup, like the Scene Tagger). |
 | [Scene Tags](plugins/scene-tags/README.md) | 1.0.1 | Adds tags to scenes that have none, from StashDB and ThePornDB. |
 | [Similar Performers](plugins/similar-performers/README.md) | 1.1.0 | Shows BabeWiki's **Similar Performers** in a panel on the right of every performer page. |

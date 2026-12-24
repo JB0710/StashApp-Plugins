@@ -14,7 +14,7 @@ A YouTube-style browsing tab for your Stash scenes, plus an optional purple them
 
 - **XTUBE** button in the navbar opens a video site-style page: sidebar with search, Home / VR / Movies / Performers / Studios, sort shortcuts (Recently added, Most viewed, Top rated, Random) and your featured Performers, Studios and Categories.
 - Video grid with hover previews, quality / duration badges, performer and studio lines, endless scrolling. **Back** returns you to the same scroll position.
-- **Shorts**: TikTok-style - random scenes of 10 minutes or less (setting *Shorts - max minutes*), one per screen. Swipe up / down, mouse wheel, arrow keys or the side buttons move one scene; it plays looping (starts muted - tap the speaker for sound), tap = pause. VR scenes are left out.
+- **Shorts**: TikTok-style - random scenes of 15 minutes or less (setting *Shorts - max minutes*), one per screen. Swipe up / down, mouse wheel, arrow keys or the side buttons move one scene; it plays looping (starts muted - tap the speaker for sound), tap = pause. VR scenes are left out.
 - Featured items come from a custom field (default `Sidebar` = true). `SidebarAlias` sets the display name; items with the same alias are merged into one entry (e.g. several tags into one *Category*).
 - **Categories / Performers / Studios** buttons on the Tags, Performers and Studios pages to pick featured items.
 - **Suggest groups** (Tags page): suggests groups of similar tags - by shared words (Blowjob, Blowjob - POV ...) and by StashDB tag categories (Hair Color, Clothing ...). Untick, rename, **Save group**. Nothing changes until you save.

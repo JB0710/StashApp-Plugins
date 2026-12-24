@@ -1,6 +1,6 @@
 # Performer Image Search
 
-**Version 1.5.1-kljw.12** · plugin ID `performerImageSearch`
+**Version 1.5.1-kljw.13** · plugin ID `performerImageSearch`
 
 Search many sites for performer images from the performer page and set one as the performer image with a click. **A fork of [carrotwaxr's Performer Image Search](https://github.com/carrotwaxr/stash-plugins)** (MIT) with extra sources and filters.
 

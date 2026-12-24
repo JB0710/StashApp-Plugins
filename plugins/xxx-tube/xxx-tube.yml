@@ -4,7 +4,7 @@ description: >-
   featured Performers, Studios and Categories (items with the custom field "Sidebar" = true; "SidebarAlias"
   = display name, the same alias groups items). Buttons on the Tags, Performers and Studios pages pick them.
   Video grid with hover previews, quality / duration badges, endless scrolling.
-version: 2.15.1
+version: 2.15.2
 exec:                       # v2.14.0: tag_groups.py answers the "Suggest groups" dialog
   - python
   - "{pluginDir}/tag_groups.py"
@@ -64,7 +64,7 @@ settings:
     type: STRING
   shortsMaxMinutes:
     displayName: Shorts - max minutes
-    description: "The Shorts page plays random scenes up to this long. Default 10."
+    description: "The Shorts page plays random scenes up to this long. Default 15."
     type: NUMBER
   groupMinScenes:
     displayName: Suggest groups - min scenes

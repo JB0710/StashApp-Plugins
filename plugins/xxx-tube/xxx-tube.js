@@ -707,7 +707,7 @@
   // speaker to turn sound on, it stays on. Tap the video = pause / play. VR scenes are left out.
   let shortsMuted = true;
   function Shorts({ cfg, onPerf, onStudio }) {
-    const maxMin = Math.max(1, Number(cfg.shortsMaxMinutes) || 10);
+    const maxMin = Math.max(1, Number(cfg.shortsMaxMinutes) || 15);
     const [items, setItems] = useState([]);
     const [count, setCount] = useState(0);
     const [cur, setCur] = useState(0);
