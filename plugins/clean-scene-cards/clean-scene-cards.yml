@@ -3,7 +3,7 @@ description: >-
   Scene cards show only the picture, the title, the release date, the studio logo under the date, and quality (left) / duration (right) at the bottom. Hides the file path, the
   description and the icon row (tags, performers, markers, galleries, groups, O count, organized).
   Settings can bring single parts back or also hide the picture overlays.
-version: 1.4.0
+version: 1.4.1
 ui:
   javascript:
     - clean-scene-cards.js

@@ -110,7 +110,7 @@
     const setImg = (src, title) => {
       a.textContent = "";
       const img = document.createElement("img");
-      img.className = "csc-studio-logo"; img.loading = "lazy"; img.alt = name; img.src = src;
+      img.className = "csc-studio-logo"; img.loading = "eager"; img.alt = name; img.src = src;   // v1.4.1: eager - a lazy img with no width yet never loads
       img.onerror = () => { img.remove(); asText(); };                   // broken / missing image file -> name
       if (title) a.title = title;
       a.classList.remove("csc-studio-name");

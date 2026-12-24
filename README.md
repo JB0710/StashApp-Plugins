@@ -27,7 +27,7 @@ Updates show up in the same place when a plugin changes.
 | [Tag Images](plugins/tag-images/README.md) | 1.0.0 | Gives your tags a picture from your own library - nothing is downloaded from websites. |
 | [VR Check](plugins/vr-check/README.md) | 1.0.0 | Checks that scenes tagged *Virtual Reality* really are VR videos, and finds VR files that are missing the tag. |
 | [Whisparr Sync](plugins/whisparr-sync/README.md) | 1.12.0 | Connects Stash with [Whisparr](https://github.com/Whisparr/Whisparr) v3: what you delete or block in Stash stays out of Whisparr, and Whisparr's monitored performers show up in Stash. |
-| [XXX Tube](plugins/xxx-tube/README.md) | 2.14.3 | A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI. |
+| [XXX Tube](plugins/xxx-tube/README.md) | 2.15.0 | A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI. |
 
 Every plugin's README has its features, requirements, install steps, tasks and settings.
 

@@ -41,3 +41,10 @@ body:not(.csc-no-studio):not(.csc-keep-studio-pic) .scene-card .studio-overlay {
 body.csc-no-specs .scene-card .csc-specs { display: none !important; }
 /* moved -> not also on the picture (setting "Keep quality/duration on the picture" brings it back) */
 body:not(.csc-no-specs):not(.csc-keep-specs-pic) .scene-card .scene-specs-overlay { display: none !important; }
+
+/* v1.4.1 - studio logos never collapse: the logo's size depended on max-width:100% of a shrink-to-fit link, which
+   resolved to 0 px for some logos (Nubile Films, FemJoy, SexArt ...). Fixed height, px max width, faint outline so
+   dark logos show on the dark card too. */
+.scene-card .csc-studio a { max-width: none; }
+.scene-card .csc-studio .csc-studio-logo { height: 26px; max-height: none; width: auto; max-width: 170px;
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 .5px rgba(255,255,255,.4)); }

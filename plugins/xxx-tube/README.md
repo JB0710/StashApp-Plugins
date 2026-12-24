@@ -1,6 +1,6 @@
 # XXX Tube
 
-**Version 2.14.3** · plugin ID `xxx-tube`
+**Version 2.15.0** · plugin ID `xxx-tube`
 
 A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI.
 
@@ -60,6 +60,7 @@ Settings > Plugins > XXX Tube:
 | **VR tag** | Scenes with this tag (or its sub-tags) also count as VR. Default: Virtual Reality. Put a single space to use only the folders. |
 | **VR only in the VR tab** | Off (default) = VR scenes are left out of Home, the feeds and categories, but still show in search and on performer / studio / favorite pages. On = VR scenes only in the VR tab. |
 | **Movies tag** | Scenes with this tag (or its sub-tags) are listed under Movies. Default: Movie (name or alias, upper/lower case doesn't matter) |
+| **Shorts - max minutes** | The Shorts page plays random scenes up to this long. Default 10. |
 | **Suggest groups - min scenes** | The 'Suggest groups' dialog (Tags page) only looks at tags used in at least this many scenes. Default 10. |
 | **Keep Stash's own look** | Off (default) = all of Stash uses the XXX Tube colours (dark, red/orange accent, rounded cards). On = only the tube page has them. |
 

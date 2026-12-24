@@ -1,4 +1,4 @@
-// XXX Tube v2.15.0 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
+// XXX Tube v2.15.1 - a YouTube-style page for Stash scenes (/plugins/xxx-tube)
 // Sidebar: search, navigation (Home, Performers, Studios, sort shortcuts), featured Performers, Studios and Categories.
 // Featured = performers / tags with the custom field "Sidebar" = true (optional "SidebarAlias" = display name;
 // the same alias on several items groups them into one entry, "SidebarOrder" = position).
@@ -500,7 +500,7 @@
                 s.performers.length > 3 ? ` +${s.performers.length - 3}` : "")
             : null,
           s.studio ? h("button", { className: "xt-studio", title: s.studio.name, onClick: () => onStudio(s.studio.id) },
-              realImg(s.studio.image_path) ? h("span", { className: "xt-logo" }, h("img", { src: s.studio.image_path, alt: s.studio.name, loading: "lazy" })) : null,
+              realImg(s.studio.image_path) ? h("span", { className: "xt-logo" }, h("img", { src: s.studio.image_path, alt: s.studio.name, loading: "eager" })) : null,
               h("span", { className: "xt-studio-name" }, s.studio.name)) : null,
           h("div", { className: "xt-meta", title: s.date || "" }, [views(s.play_count), ago(s.date || s.created_at)].filter(Boolean).join(DOT)))));
   }
