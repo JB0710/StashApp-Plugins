@@ -371,3 +371,6 @@
 
 /* v2.16.0: tags not on StashDB */
 .xt-m-flag.xt-m-local { background: #2a3442; color: #9fb4cc; }
+
+/* v2.16.1: long sidebar names (categories, performers, studios) wrap instead of being cut off */
+.xt-item .xt-label { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
