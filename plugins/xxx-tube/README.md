@@ -1,6 +1,6 @@
 # XXX Tube
 
-**Version 2.15.1** · plugin ID `xxx-tube`
+**Version 2.15.2** · plugin ID `xxx-tube`
 
 A YouTube-style browsing tab for your Stash scenes, plus an optional purple theme for the whole Stash UI.
 
@@ -17,6 +17,7 @@ A YouTube-style browsing tab for your Stash scenes, plus an optional purple them
 - **Shorts**: TikTok-style - random scenes of 15 minutes or less (setting *Shorts - max minutes*), one per screen. Swipe up / down, mouse wheel, arrow keys or the side buttons move one scene; it plays looping (starts muted - tap the speaker for sound), tap = pause. VR scenes are left out.
 - Featured items come from a custom field (default `Sidebar` = true). `SidebarAlias` sets the display name; items with the same alias are merged into one entry (e.g. several tags into one *Category*).
 - **Categories / Performers / Studios** buttons on the Tags, Performers and Studios pages to pick featured items.
+- **Categories** picker (Tags page): lists every scene tag, including Stash-only tags that aren't on StashDB (marked *local*; tick *StashDB only* to hide them). Check a tag to make it a category; give several the same alias to group them.
 - **Suggest groups** (Tags page): suggests groups of similar tags - by shared words (Blowjob, Blowjob - POV ...) and by StashDB tag categories (Hair Color, Clothing ...). Untick, rename, **Save group**. Nothing changes until you save.
 - Theme (on by default, setting *Keep Stash's own look* turns it off): purple gradient buttons, glowing pink favourite heart, *Breasts* label instead of *Fake Tits*, a green **Active** / orange **Not Active** badge next to Career Length, long performer *Details* shortened to 10 lines with **Show more**.
 
@@ -60,7 +61,7 @@ Settings > Plugins > XXX Tube:
 | **VR tag** | Scenes with this tag (or its sub-tags) also count as VR. Default: Virtual Reality. Put a single space to use only the folders. |
 | **VR only in the VR tab** | Off (default) = VR scenes are left out of Home, the feeds and categories, but still show in search and on performer / studio / favorite pages. On = VR scenes only in the VR tab. |
 | **Movies tag** | Scenes with this tag (or its sub-tags) are listed under Movies. Default: Movie (name or alias, upper/lower case doesn't matter) |
-| **Shorts - max minutes** | The Shorts page plays random scenes up to this long. Default 10. |
+| **Shorts - max minutes** | The Shorts page plays random scenes up to this long. Default 15. |
 | **Suggest groups - min scenes** | The 'Suggest groups' dialog (Tags page) only looks at tags used in at least this many scenes. Default 10. |
 | **Keep Stash's own look** | Off (default) = all of Stash uses the XXX Tube colours (dark, red/orange accent, rounded cards). On = only the tube page has them. |
 

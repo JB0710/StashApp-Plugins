@@ -368,3 +368,6 @@
   .xt-short-side button { width: 2.7rem; height: 2.7rem; background: rgba(0,0,0,.45); }
   .xt-short-side .xt-short-count { display: none; }
 }
+
+/* v2.16.0: tags not on StashDB */
+.xt-m-flag.xt-m-local { background: #2a3442; color: #9fb4cc; }

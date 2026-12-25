@@ -1059,6 +1059,7 @@
     const showBlocked = el("input", { type: "checkbox" });
     const showOther = el("input", { type: "checkbox" });
     const onlyFav = el("input", { type: "checkbox" });
+    const onlyDb = el("input", { type: "checkbox" });                  // v2.16.0: tags - StashDB-linked only
     if (cfgAll.performersAllGenders) showOther.checked = true;
     const save = el("button", { class: "btn btn-primary", disabled: true }, "Save");
     const close = () => { back.remove(); document.removeEventListener("keydown", esc); };
@@ -1068,7 +1069,7 @@
         el("div", { class: "xt-m-head" },
           el("h4", null, el("span", { class: "xt-logo-img xt-m-logoimg" }), ` ${K.title.toLowerCase()}`),
           el("button", { class: "xt-m-x", title: "Close", onclick: close }, "\u00d7")),
-        el("p", { class: "xt-m-help" }, `${K.title} with a StashDB ID. Checked ones get the custom field `, el("b", null, field),
+        el("p", { class: "xt-m-help" }, kind === "tag" ? "Every scene tag, with or without a StashDB ID (\"local\" = not on StashDB). Checked ones" : `${K.title} with a StashDB ID. Checked ones get the custom field `, el("b", null, field),
           " = ", el("b", null, "true"), ` and show in the XXX Tube sidebar; unchecking removes it. An alias (`, el("b", null, field + "Alias"),
           ") is shown instead of the name; ", el("b", null, "the same alias groups"), " several into one entry.",
           kind === "performer" ? " \u2665 = Stash favorite (shown under Favorite Performers in XXX Tube)." : ""),
@@ -1076,6 +1077,7 @@
           el("label", { class: "xt-m-only" }, onlyChecked, " checked only"),
           el("label", { class: "xt-m-only", title: "Without scenes" }, showEmpty, " show empty"),
           kind === "tag" ? el("label", { class: "xt-m-only", title: "On Whisparr's tag exclusion list (Whisparr Sync)" }, showBlocked, " show blocked") : null,
+          kind === "tag" ? el("label", { class: "xt-m-only", title: "Hide tags that aren't linked to StashDB" }, onlyDb, " StashDB only") : null,
           kind === "performer" ? el("label", { class: "xt-m-only", title: "Male and other genders" }, showOther, " show male / other") : null,
           kind === "performer" ? el("label", { class: "xt-m-only", title: "Only Stash favorites" }, onlyFav, " favorites only") : null,
           el("button", { class: "btn btn-secondary btn-sm", onclick: () => setAll(true) }, "Check shown"),
@@ -1089,10 +1091,11 @@
     let items = [], exclOk = kind !== "tag";
     const want = new Map(), had = new Map(), alias = new Map(), aliasHad = new Map(), fav = new Map(), favHad = new Map();
     try {
-      items = (await fetchItems(kind)).filter(t => (t.stash_ids || []).length);
+      // v2.16.0: every tag (local tags too); performers / studios still need a StashDB ID
+      items = (await fetchItems(kind)).filter(t => kind === "tag" || (t.stash_ids || []).length);
       if (kind === "tag") { const ex = await whisparrExcluded(); exclOk = !!ex; for (const t of items) t.blocked = !!(ex && ex.has(String(t.id))); }
       for (const t of items) {
-        t.empty = !t.scene_count;
+        t.empty = !t.scene_count; t.local = !(t.stash_ids || []).length;
         t.other = kind === "performer" && !!t.gender && t.gender !== "FEMALE";
         const on = truthy(cfGet(t.custom_fields, field)), a = String(cfGet(t.custom_fields, field + "Alias") ?? "").trim();
         had.set(t.id, on); want.set(t.id, on); aliasHad.set(t.id, a); alias.set(t.id, a);
@@ -1120,7 +1123,7 @@
     const shown = () => {
       const q = search.value.trim().toLowerCase();
       return items.filter(t => !hidden(t) && (!q || t.name.toLowerCase().includes(q) || (alias.get(t.id) || "").toLowerCase().includes(q))
-                               && (!onlyChecked.checked || want.get(t.id)) && (!onlyFav.checked || fav.get(t.id)));
+                               && (!onlyChecked.checked || want.get(t.id)) && (!onlyFav.checked || fav.get(t.id)) && (!onlyDb.checked || !t.local));
     };
     const groupSize = t => { const a = (alias.get(t.id) || "").trim().toLowerCase();
       return a ? items.filter(x => want.get(x.id) && (alias.get(x.id) || "").trim().toLowerCase() === a).length : 0; };
@@ -1140,7 +1143,8 @@
             realImg(t.image_path) ? el("img", { src: t.image_path, loading: "lazy", alt: "", class: kind === "performer" ? "xt-m-face" : kind === "studio" ? "xt-m-logo" : "" })
                                   : el("span", { class: "xt-m-noimg" }, kind === "tag" ? "#" : initials(t.name)),
             el("span", { class: "xt-m-name", title: t.name }, t.name),
-            t.blocked ? el("span", { class: "xt-m-flag", title: "Excluded in Whisparr" }, "blocked") : null),
+            t.blocked ? el("span", { class: "xt-m-flag", title: "Excluded in Whisparr" }, "blocked") : null,
+            kind === "tag" && t.local ? el("span", { class: "xt-m-flag xt-m-local", title: "Not linked to StashDB - a Stash-only tag" }, "local") : null),
           kind === "performer" ? (() => {
             const star = el("button", { type: "button", class: "xt-m-fav" + (fav.get(t.id) ? " xt-on" : ""), title: "Favorite (Stash's own favorite flag)",
               onclick: () => { fav.set(t.id, !fav.get(t.id)); star.classList.toggle("xt-on", fav.get(t.id)); star.textContent = fav.get(t.id) ? "\u2665" : "\u2661"; mark(); refresh(); } },
@@ -1157,7 +1161,7 @@
     function setAll(v) { for (const t of shown()) want.set(t.id, v); draw(); refresh(); }
     let ft = null;
     search.addEventListener("input", () => { clearTimeout(ft); ft = setTimeout(draw, 150); });
-    for (const b of [onlyChecked, showEmpty, showBlocked, showOther, onlyFav]) b.addEventListener("change", () => { draw(); refresh(); });
+    for (const b of [onlyChecked, showEmpty, showBlocked, showOther, onlyFav, onlyDb]) b.addEventListener("change", () => { draw(); refresh(); });
     draw(); refresh();
 
     save.addEventListener("click", async () => {
